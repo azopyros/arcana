@@ -1,0 +1,5 @@
+# Fins de ligne LF partout, quel que soit l'OS qui récupère le dépôt
+* text=auto eol=lf
+
+# Compendiums LevelDB : jamais de conversion (un CRLF dans CURRENT casserait la base)
+packs/** binary
