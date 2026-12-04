@@ -3,6 +3,9 @@
   "title": "Arcana",
   "description": "Un jeu de rôle de magie et de conséquences.",
   "version": "0.4.0",
+  "url": "https://github.com/azopyros/arcana",
+  "manifest": "https://github.com/azopyros/arcana/releases/latest/download/system.json",
+  "download": "https://github.com/azopyros/arcana/releases/download/v0.4.0/arcana.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
