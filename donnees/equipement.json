@@ -1,0 +1,84 @@
+[
+  {
+    "_id": "arcanaObjet00001",
+    "name": "Torche",
+    "type": "objet",
+    "img": "icons/sundries/lights/torch-brown-lit.webp",
+    "system": {
+      "effet": "Éclaire les alentours pendant une scène.",
+      "legere": true,
+      "prix": 0
+    }
+  },
+  {
+    "_id": "arcanaObjet00002",
+    "name": "Lanterne",
+    "type": "objet",
+    "img": "icons/sundries/lights/lantern-iron-lit-yellow.webp",
+    "system": {
+      "effet": "Éclaire les alentours, se rallume à volonté.",
+      "legere": true,
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaObjet00003",
+    "name": "Corde (15 m)",
+    "type": "objet",
+    "img": "icons/sundries/survival/rope-coiled-brown.webp",
+    "system": {
+      "effet": "",
+      "prix": 0
+    }
+  },
+  {
+    "_id": "arcanaObjet00004",
+    "name": "Outils de crochetage",
+    "type": "objet",
+    "img": "icons/tools/hand/lockpicks-steel-grey.webp",
+    "system": {
+      "effet": "Nécessaires pour crocheter une serrure.",
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaObjet00005",
+    "name": "Baume de soin",
+    "type": "objet",
+    "img": "icons/consumables/potions/potion-jar-corked-green.webp",
+    "system": {
+      "effet": "Retire 1 blessure. Un seul usage.",
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaObjet00006",
+    "name": "Petit cristal pur",
+    "type": "objet",
+    "img": "icons/commodities/gems/gem-rough-cushion-white.webp",
+    "system": {
+      "effet": "Peut contenir un sort de Cercle 1. Peu commun : vendu dans la plupart des villes.",
+      "prix": 2
+    }
+  },
+  {
+    "_id": "arcanaObjet00007",
+    "name": "Cristal pur moyen",
+    "type": "objet",
+    "img": "icons/commodities/gems/gem-faceted-round-white.webp",
+    "system": {
+      "effet": "Peut contenir un sort de Cercle 1 ou 2. Rare : grandes villes, ou trouvé en aventure.",
+      "prix": 5
+    }
+  },
+  {
+    "_id": "arcanaObjet00008",
+    "name": "Grand cristal pur",
+    "type": "objet",
+    "img": "icons/magic/water/ice-crystal-white.webp",
+    "system": {
+      "effet": "Peut contenir un sort de Cercle 1, 2 ou 3. Très rare : trouvé comme trésor, jamais vendu.",
+      "prix": 10
+    }
+  }
+]

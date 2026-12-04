@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "arcanaArmure0001",
+    "name": "Bouclier",
+    "type": "armure",
+    "img": "icons/equipment/shield/heater-wooden-steel-boss.webp",
+    "system": {
+      "categorie": "bouclier",
+      "cubes": 1,
+      "particularite": "Léger : se tient dans l'emplacement secondaire.",
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaArmure0002",
+    "name": "Armure légère",
+    "type": "armure",
+    "img": "icons/equipment/chest/breastplate-layered-leather-brown.webp",
+    "system": {
+      "categorie": "legere",
+      "cubes": 1,
+      "particularite": "",
+      "prix": 2
+    }
+  },
+  {
+    "_id": "arcanaArmure0003",
+    "name": "Armure lourde",
+    "type": "armure",
+    "img": "icons/equipment/chest/breastplate-cuirass-steel-grey.webp",
+    "system": {
+      "categorie": "lourde",
+      "cubes": 3,
+      "particularite": "1 point de moins en Discrétion. Impossible d'utiliser une arme À distance.",
+      "prix": 3
+    }
+  }
+]

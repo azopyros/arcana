@@ -1,0 +1,108 @@
+<div class="carte-objet type-{{item.type}} {{#if system.enchantement}}enchante{{/if}}">
+  <div class="illustration">
+    <img src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img">
+  </div>
+
+  <div class="ruban"><span class="filet"></span><span class="losange"></span>
+    <span class="etiquette-ruban">{{typeLabel}}</span>
+    <span class="losange"></span><span class="filet"></span>
+  </div>
+
+  <div class="corps">
+    <input class="nom-carte" name="name" type="text" value="{{item.name}}" aria-label="{{localize "ARCANA.Nom"}}">
+
+    {{#if estArme}}
+    <div class="grille">
+      <label>{{localize "ARCANA.CompetenceArme"}}
+        {{formInput fields.competence name="system.competence" value=source.competence localize=true}}
+      </label>
+      <label>{{localize "ARCANA.PorteeArme"}}
+        <input type="text" name="system.portee" value="{{source.portee}}" placeholder="Mêlée 1 m">
+      </label>
+      <label>{{localize "ARCANA.Prix"}}
+        <input type="number" name="system.prix" value="{{source.prix}}" min="0" step="1">
+      </label>
+    </div>
+    <fieldset class="tags">
+      <legend>{{localize "ARCANA.Tags"}}</legend>
+      {{#each tags}}
+      <label class="case"><input type="checkbox" name="system.{{cle}}" {{checked valeur}}> {{localize label}}</label>
+      {{/each}}
+    </fieldset>
+    {{/if}}
+
+    {{#if estArmure}}
+    <div class="grille">
+      <label>{{localize "ARCANA.Armure.label"}}
+        {{formInput fields.categorie name="system.categorie" value=source.categorie localize=true}}
+      </label>
+      <label>{{localize "ARCANA.CubesGris"}}
+        <input type="number" name="system.cubes" value="{{source.cubes}}" min="0" step="1">
+      </label>
+      <label>{{localize "ARCANA.Prix"}}
+        <input type="number" name="system.prix" value="{{source.prix}}" min="0" step="1">
+      </label>
+    </div>
+    <label class="pleine-largeur">{{localize "ARCANA.Particularite"}}
+      <input type="text" name="system.particularite" value="{{source.particularite}}">
+    </label>
+    <label class="case"><input type="checkbox" name="system.equipee" {{checked source.equipee}}> {{localize "ARCANA.Portee"}}</label>
+    {{/if}}
+
+    {{#if estObjet}}
+    <label class="pleine-largeur">{{localize "ARCANA.Effet"}}
+      <input type="text" name="system.effet" value="{{source.effet}}">
+    </label>
+    <div class="grille">
+      <label>{{localize "ARCANA.Quantite"}}
+        <input type="number" name="system.quantite" value="{{source.quantite}}" min="0" step="1">
+      </label>
+      <label>{{localize "ARCANA.Prix"}}
+        <input type="number" name="system.prix" value="{{source.prix}}" min="0" step="1">
+      </label>
+      <label class="case"><input type="checkbox" name="system.legere" {{checked source.legere}}> {{localize "ARCANA.Tag.legere"}}</label>
+    </div>
+    {{/if}}
+
+    {{#if estCarte}}
+    {{#if estTalent}}
+    <div class="grille">
+      <label>{{localize "ARCANA.TalentCategorie.label"}}
+        {{formInput fields.categorie name="system.categorie" value=source.categorie localize=true}}
+      </label>
+      <label>{{localize "ARCANA.BonusSeuil"}}
+        <input type="number" name="system.bonusSeuil" value="{{source.bonusSeuil}}" min="0" step="1">
+      </label>
+      <label>{{localize "ARCANA.BonusCubes"}}
+        <input type="number" name="system.bonusCubes" value="{{source.bonusCubes}}" min="0" step="1">
+      </label>
+      <label data-tooltip="{{localize "ARCANA.CuirasseTalentAide"}}">{{localize "ARCANA.CuirasseTalent"}}
+        <input type="number" name="system.cuirasse" value="{{source.cuirasse}}" min="0" step="1">
+      </label>
+    </div>
+    <div class="cases">
+      <label class="case"><input type="checkbox" name="system.arcaniste" {{checked source.arcaniste}}> {{localize "ARCANA.OuvreArcanes"}}</label>
+      <label class="case"><input type="checkbox" name="system.deuxArmes" {{checked source.deuxArmes}}> {{localize "ARCANA.CombatDeuxArmes"}}</label>
+      <label class="case"><input type="checkbox" name="system.cicatrice" {{checked source.cicatrice}}> {{localize "ARCANA.Cicatrice"}}</label>
+    </div>
+    {{/if}}
+    <label class="pleine-largeur">{{localize "ARCANA.Accroche"}}
+      <input type="text" name="system.accroche" value="{{source.accroche}}">
+    </label>
+    <label class="pleine-largeur">{{localize "ARCANA.NomCapacite"}}
+      <input type="text" name="system.capacite" value="{{source.capacite}}">
+    </label>
+    <h4>{{localize "ARCANA.Effet"}}</h4>
+    {{formInput fields.effet name="system.effet" value=source.effet enriched=enrichi.effet toggled=true}}
+    {{else}}
+    {{#unless estObjet}}
+    <h4 class="arcane">{{localize "ARCANA.Enchantement"}}</h4>
+    <p class="details">{{localize "ARCANA.EnchantementAide"}}</p>
+    {{formInput fields.enchantement name="system.enchantement" value=source.enchantement enriched=enrichi.enchantement toggled=true}}
+    {{/unless}}
+
+    <h4>{{localize "ARCANA.Description"}}</h4>
+    {{formInput fields.description name="system.description" value=source.description enriched=enrichi.description toggled=true}}
+    {{/if}}
+  </div>
+</div>

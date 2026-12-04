@@ -1,0 +1,20 @@
+<div class="arcana carte-chat test">
+  <header>
+    <span class="surtitre">{{localize "ARCANA.Test"}}</span>
+    <h3>{{competence}}</h3>
+    <p class="details">{{points}} {{localize "ARCANA.PointsAbrege"}} (+{{bonus}}){{#if aide}} · {{localize "ARCANA.AvecAide"}} {{aide}}{{/if}}{{#if mode}} · {{mode}}{{/if}}</p>
+  </header>
+  <div class="jet">
+    <span class="des">
+      {{#each des}}<span class="d20 {{#if ecarte}}ecarte{{/if}}">{{valeur}}</span>{{/each}}
+      <span class="plus">+ {{bonus}}</span>
+    </span>
+    <span class="total">{{total}}</span>
+  </div>
+  {{#if resultat}}
+  <p class="resultat {{#if resultat.reussi}}reussi{{else}}rate{{/if}}">
+    {{resultat.libelle}}{{#if resultat.large}} {{localize "ARCANA.DeCinqOuPlus"}}{{/if}}
+    <span class="details">· {{localize "ARCANA.DDAbrege"}} {{dd}}</span>
+  </p>
+  {{/if}}
+</div>

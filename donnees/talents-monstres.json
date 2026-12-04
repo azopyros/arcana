@@ -1,0 +1,54 @@
+[
+  {
+    "_id": "arcanaTalMonst01",
+    "name": "Cuirassé",
+    "type": "talent",
+    "img": "icons/magic/defensive/armor-stone-skin.webp",
+    "system": {
+      "categorie": "capacite",
+      "cuirasse": 1,
+      "effet": "<p>Annule 1 dé de chaque réserve lancée contre lui.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalMonst02",
+    "name": "Cuirassé 2",
+    "type": "talent",
+    "img": "icons/magic/defensive/shield-hex-gold.webp",
+    "system": {
+      "categorie": "capacite",
+      "cuirasse": 2,
+      "effet": "<p>Annule 2 dés de chaque réserve lancée contre lui.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalMonst03",
+    "name": "Intrépide",
+    "type": "talent",
+    "img": "icons/skills/social/intimidation-impressing.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Intimider n'a aucun effet sur lui.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalMonst04",
+    "name": "Meute",
+    "type": "talent",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Feinter n'a aucun effet sur lui tant qu'un autre de son espèce est à 2 m.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalMonst05",
+    "name": "Volant",
+    "type": "talent",
+    "img": "icons/creatures/abilities/wings-birdlike-blue.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Il se déplace en volant, et ignore les obstacles au sol.</p>"
+    }
+  }
+]

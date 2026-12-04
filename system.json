@@ -1,0 +1,120 @@
+{
+  "id": "arcana",
+  "title": "Arcana",
+  "description": "Un jeu de rôle de magie et de conséquences.",
+  "version": "0.4.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    { "name": "Florian" }
+  ],
+  "esmodules": ["module/arcana.mjs"],
+  "styles": ["styles/arcana.css"],
+  "languages": [
+    { "lang": "fr", "name": "Français", "path": "lang/fr.json" },
+    { "lang": "en", "name": "Français (par défaut)", "path": "lang/fr.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "personnage": {
+        "htmlFields": ["biographie"]
+      },
+      "monstre": {
+        "htmlFields": ["talents", "description"]
+      }
+    },
+    "Item": {
+      "origine": {
+        "htmlFields": ["effet"]
+      },
+      "talent": {
+        "htmlFields": ["effet"]
+      },
+      "arme": {
+        "htmlFields": ["enchantement", "description"]
+      },
+      "armure": {
+        "htmlFields": ["enchantement", "description"]
+      },
+      "objet": {
+        "htmlFields": ["description"]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "origines",
+      "label": "Origines",
+      "path": "packs/origines",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "talents",
+      "label": "Talents",
+      "path": "packs/talents",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "armes",
+      "label": "Armes",
+      "path": "packs/armes",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "armures",
+      "label": "Armures",
+      "path": "packs/armures",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "equipement",
+      "label": "Équipement d'aventurier",
+      "path": "packs/equipement",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "talents-monstres",
+      "label": "Talents de monstre",
+      "path": "packs/talents-monstres",
+      "type": "Item",
+      "system": "arcana",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "bestiaire",
+      "label": "Bestiaire",
+      "path": "packs/bestiaire",
+      "type": "Actor",
+      "system": "arcana",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Arcana",
+      "sorting": "m",
+      "color": "#8c2f2b",
+      "packs": ["origines", "talents", "armes", "armures", "equipement", "bestiaire", "talents-monstres"]
+    }
+  ],
+  "initiative": "@initiative",
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "blessures",
+  "background": "systems/arcana/assets/arcana-spark.svg"
+}

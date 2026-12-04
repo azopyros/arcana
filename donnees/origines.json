@@ -1,0 +1,101 @@
+[
+  {
+    "_id": "arcanaOrigine001",
+    "name": "Haut-né",
+    "type": "origine",
+    "img": "icons/environment/settlement/castle.webp",
+    "system": {
+      "accroche": "Élevé parmi les vieilles maisons et les salles dorées, où un nom ouvre plus de portes qu'une clé.",
+      "capacite": "Vieux nom",
+      "effet": "<p>Quand vous invoquez votre famille pour convaincre des nobles, des officiels ou des marchands, vous avez l'Avantage. Une fois par session, faites appel à la faveur d'une maison noble.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine002",
+    "name": "Né du savoir",
+    "type": "origine",
+    "img": "icons/sundries/books/book-stack.webp",
+    "system": {
+      "accroche": "Élevé entre les rayonnages d'une bibliothèque, d'une académie ou d'un cercle d'érudits, où l'on apprend avant de marcher.",
+      "capacite": "Lettré",
+      "effet": "<p>Vous lisez toutes les langues écrites courantes. Avantage aux Tests d'Histoire et d'Arcanes quand vous cherchez dans un livre, une archive ou une inscription.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine003",
+    "name": "Né de l'ordre",
+    "type": "origine",
+    "img": "icons/sundries/flags/banner-standard-blue.webp",
+    "system": {
+      "accroche": "Élevé dans une garnison, une guilde ou une confrérie, où chaque jour suit la règle et chacun connaît sa place.",
+      "capacite": "Discipline",
+      "effet": "<p>Une fois par session, quand vous suivez un plan décidé par le groupe, relancez un Test qui vient d'échouer.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine004",
+    "name": "Né des crêtes",
+    "type": "origine",
+    "img": "icons/sundries/flags/banner-flag-white-mountain.webp",
+    "system": {
+      "accroche": "Élevé dans les villages accrochés aux montagnes, où l'air est rare et chaque pas compte.",
+      "capacite": "Pied sûr",
+      "effet": "<p>Avantage aux Tests d'Athlétisme pour grimper ou garder l'équilibre. En montagne, le malus de météo de votre groupe est réduit de 2.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine005",
+    "name": "Né des mers",
+    "type": "origine",
+    "img": "icons/environment/settlement/ship.webp",
+    "system": {
+      "accroche": "Élevé sur les quais, les ponts des navires et les îles battues par le vent, avec le sel sur la peau.",
+      "capacite": "Connaître la marée",
+      "effet": "<p>Vous savez nager et naviguer, et vous prévoyez le temps de la journée à venir. Avantage aux Tests faits sur un bateau ou dans l'eau.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine006",
+    "name": "Né de l'ombre",
+    "type": "origine",
+    "img": "icons/equipment/head/hood-cloth-brown.webp",
+    "system": {
+      "accroche": "Élevé dans les ruelles, les tripots et les bandes, où l'on survit grâce à ses doigts et à sa langue.",
+      "capacite": "Canaille",
+      "effet": "<p>Dans une ville, vous trouvez toujours un receleur, un passeur ou un contact louche. Une fois par session, gagnez l'Avantage à un Test de Tromperie ou d'Escamotage.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine007",
+    "name": "Né des profondeurs",
+    "type": "origine",
+    "img": "icons/environment/wilderness/mine-exterior-entrance.webp",
+    "system": {
+      "accroche": "Élevé dans les mines, les terriers et les cités éclairées à la lampe, sous la terre, loin du soleil.",
+      "capacite": "Yeux de lanterne",
+      "effet": "<p>Vous voyez dans la pénombre comme en pleine lumière. Sous terre, vous savez toujours où est le haut, et comment revenir à votre point d'entrée.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine008",
+    "name": "Nomade",
+    "type": "origine",
+    "img": "icons/environment/settlement/wagon.webp",
+    "system": {
+      "accroche": "Élevé dans les caravanes et sur les routes, sans autre foyer que le prochain horizon.",
+      "capacite": "Sagesse de la route",
+      "effet": "<p>Quand votre groupe voyage, vous trouvez toujours de l'eau et un abri pour la nuit. Une fois par session, souvenez-vous d'une route, d'une rumeur ou d'une coutume d'un lieu où vous êtes passé : le Narrateur vous la donne, sans Test.</p>"
+    }
+  },
+  {
+    "_id": "arcanaOrigine009",
+    "name": "Né des bois",
+    "type": "origine",
+    "img": "icons/environment/wilderness/tree-oak.webp",
+    "system": {
+      "accroche": "Élevé dans les forêts profondes et les hameaux cachés sous les arbres, au rythme des saisons.",
+      "capacite": "Pas de velours",
+      "effet": "<p>En forêt, vous avez l'Avantage aux Tests de Discrétion, et votre groupe ne laisse aucune trace derrière lui.</p>"
+    }
+  }
+]

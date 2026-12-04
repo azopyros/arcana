@@ -1,0 +1,17 @@
+<div class="arcana-lancer">
+  <div class="compteur-central">
+    <button type="button" data-pas="-1" aria-label="{{localize "ARCANA.Barre.moins"}}">−</button>
+    <div class="valeur">
+      <input type="number" name="des" value="{{des}}" min="0" max="12" readonly aria-label="{{localize "ARCANA.Des"}}">
+      <span class="unite">{{localize "ARCANA.Des"}}</span>
+    </div>
+    <button type="button" data-pas="1" aria-label="{{localize "ARCANA.Barre.plus"}}">+</button>
+  </div>
+  <p class="formule">
+    {{localize "ARCANA.Reserve"}} {{reserve}}
+    {{#if cuirasse}} · <strong>−{{cuirasse}}</strong> {{localize "ARCANA.TalentMonstre.cuirasse"}}{{/if}}
+    {{#if cibles}} · {{cibles}}{{/if}}
+  </p>
+  {{#if deuxArmes}}<p class="formule"><i class="fa-solid fa-swords" inert></i> {{localize "ARCANA.Jet.deuxArmes"}}</p>{{/if}}
+  <p class="astuce">{{localize "ARCANA.Jet.astuceReserve"}}</p>
+</div>

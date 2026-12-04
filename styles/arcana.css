@@ -1,0 +1,1694 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+/* ============================================================
+   Arcana — jetons du design system (Vellum / Candlelight)
+   ============================================================ */
+.arcana {
+  --arc-vellum: #f4ecdc;
+  --arc-vellum-deep: #eadfc8;
+  --arc-ink: #2a2118;
+  --arc-ink-muted: #5e5040;
+  --arc-oxblood: #8c2f2b;
+  --arc-on-oxblood: #f4ecdc;
+  --arc-gold: #b08a3e;
+  --arc-arcane: #2f5d62;
+  --arc-rule: #cdbb9a;
+
+  --arc-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --arc-body: "Source Serif 4", Georgia, serif;
+  --arc-data: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+
+  --arc-space-1: 4px;
+  --arc-space-2: 8px;
+  --arc-space-4: 16px;
+  --arc-space-8: 32px;
+  --arc-radius-sm: 2px;
+  --arc-radius-card: 10px;
+}
+
+.theme-dark .arcana,
+.arcana.theme-dark {
+  --arc-vellum: #1c1712;
+  --arc-vellum-deep: #27201a;
+  --arc-ink: #efe4d0;
+  --arc-ink-muted: #b9aa92;
+  --arc-oxblood: #d97068;
+  --arc-on-oxblood: #1c1712;
+  --arc-gold: #c9a55a;
+  --arc-arcane: #7fb3b5;
+  --arc-rule: #4a3e31;
+}
+
+/* ============================================================
+   Fenêtres
+   ============================================================ */
+.arcana.sheet .window-content {
+  padding: 0;
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  font: 15px/1.5 var(--arc-body);
+}
+
+.arcana h3,
+.arcana h4 {
+  margin: 0;
+  border: 0;
+  font-family: var(--arc-data);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+
+.arcana .details {
+  margin: 0;
+  font: 500 13px/1.4 var(--arc-data);
+  color: var(--arc-ink-muted);
+}
+
+.arcana input[type="text"],
+.arcana input[type="number"],
+.arcana select,
+.arcana textarea {
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  font-family: var(--arc-body);
+}
+
+.arcana input[type="number"] {
+  width: 56px;
+  text-align: center;
+  font-family: var(--arc-data);
+  font-weight: 600;
+}
+
+/* Uniquement le contenu : les boutons d'en-tête de fenêtre tirent leur icône de leur police. */
+.arcana :where(.window-content) button,
+.arcana.carte-chat button,
+:where(.arcana-main) button {
+  font: 600 13px/1 var(--arc-data);
+  letter-spacing: 0.04em;
+  color: var(--arc-ink);
+  background: var(--arc-vellum-deep);
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  box-shadow: none;
+}
+.arcana :where(.window-content) button:hover:not(:disabled),
+.arcana.carte-chat button:hover:not(:disabled) {
+  border-color: var(--arc-oxblood);
+  color: var(--arc-oxblood);
+}
+.arcana button:focus-visible,
+.arcana a:focus-visible {
+  outline: 2px solid var(--arc-gold);
+  outline-offset: 2px;
+}
+
+.arcana label.case {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--arc-space-1);
+  font: 500 13px/1.2 var(--arc-data);
+}
+
+/* Double filet du livre */
+.arcana .bandeau {
+  display: flex;
+  align-items: center;
+  gap: var(--arc-space-2);
+  margin: var(--arc-space-4) 0 var(--arc-space-2);
+  font: 600 13px/1 var(--arc-data);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--arc-oxblood);
+}
+.arcana .bandeau::after {
+  content: "";
+  flex: 1;
+  height: 5px;
+  border-top: 1px solid var(--arc-rule);
+  border-bottom: 1px solid var(--arc-rule);
+}
+
+/* ============================================================
+   Fiche de Personnage
+   ============================================================ */
+.arcana.personnage .window-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.arcana .entete {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: var(--arc-space-4);
+  padding: var(--arc-space-4);
+  background: var(--arc-vellum-deep);
+  border-bottom: 3px double var(--arc-rule);
+}
+
+.arcana .entete .portrait {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border: 2px solid var(--arc-gold);
+  border-radius: var(--arc-radius-card);
+  cursor: pointer;
+  background: var(--arc-vellum);
+}
+
+.arcana .identite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-1);
+  min-width: 0;
+}
+.arcana .surtitre {
+  margin: 0;
+  font: 600 12px/1.2 var(--arc-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--arc-oxblood);
+}
+.arcana input.nom,
+.arcana input.nom-carte {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font: 700 34px/1.1 var(--arc-display);
+  color: var(--arc-ink);
+}
+.arcana input.nom:hover,
+.arcana input.nom:focus,
+.arcana input.nom-carte:hover,
+.arcana input.nom-carte:focus {
+  border-bottom-color: var(--arc-rule);
+  box-shadow: none;
+}
+.arcana .identite .ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--arc-space-4);
+}
+.arcana .champ {
+  display: flex;
+  align-items: center;
+  gap: var(--arc-space-2);
+  flex: 1;
+  min-width: 180px;
+  font: 600 12px/1 var(--arc-data);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+
+.arcana .jauges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-2);
+  min-width: 210px;
+}
+.arcana .jauge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--arc-space-2);
+}
+.arcana .jauge .etiquette {
+  width: 100%;
+  font: 600 11px/1 var(--arc-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+.arcana .jauge.ressources {
+  flex-wrap: nowrap;
+}
+.arcana .jauge.ressources .etiquette {
+  width: auto;
+  flex: 1;
+}
+.arcana .seuil {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--arc-space-1);
+  font: 500 12px/1 var(--arc-data);
+  color: var(--arc-ink-muted);
+}
+.arcana .seuil input {
+  width: 40px;
+  height: 24px;
+}
+.arcana button.petit {
+  padding: 4px 8px;
+  font-size: 12px;
+  width: auto;
+  flex: none;
+}
+
+/* Cubes : rouges pour les blessures, gris pour l'armure */
+.arcana .cubes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.arcana .cube {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex: none;
+  border-radius: 3px;
+  border: 1.5px solid var(--arc-ink-muted);
+  background: transparent;
+}
+.arcana button.cube { cursor: pointer; }
+.arcana .cube.rouge { border-color: var(--arc-oxblood); }
+.arcana .cube.rouge.plein { background: var(--arc-oxblood); }
+.arcana .cube.gris.plein { background: var(--arc-ink-muted); }
+.arcana .cubes .vide {
+  font: italic 13px/1.2 var(--arc-body);
+  color: var(--arc-ink-muted);
+}
+
+.arcana .a-terre {
+  grid-column: 1 / -1;
+  padding: var(--arc-space-2) var(--arc-space-4);
+  background: var(--arc-oxblood);
+  color: var(--arc-on-oxblood);
+  font: 500 14px/1.4 var(--arc-data);
+}
+
+/* Onglets */
+.arcana.personnage nav.sheet-tabs {
+  margin: 0;
+  padding: 0 var(--arc-space-4);
+  gap: var(--arc-space-4);
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--arc-rule);
+  background: var(--arc-vellum);
+}
+.arcana.personnage nav.sheet-tabs > a {
+  flex: none;
+  padding: var(--arc-space-2) 0;
+  font: 600 13px/1 var(--arc-data);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+  border-bottom: 2px solid transparent;
+}
+.arcana.personnage nav.sheet-tabs > a.active {
+  color: var(--arc-oxblood);
+  border-bottom-color: var(--arc-oxblood);
+  text-shadow: none;
+}
+.arcana.personnage nav.sheet-tabs > a > span { pointer-events: none; }
+
+.arcana.personnage .tab {
+  padding: var(--arc-space-4);
+  overflow-y: auto;
+}
+.arcana.personnage .tab:not(.active) { display: none; }
+.arcana.personnage .tab.active { flex: 1; min-height: 0; }
+
+/* Carte de compétences */
+.arcana .carte-competences {
+  border: 2px solid var(--arc-ink-muted);
+  border-radius: var(--arc-radius-card);
+  overflow: hidden;
+}
+.arcana .carte-competences .rappel {
+  margin: 0;
+  padding: var(--arc-space-2) var(--arc-space-4);
+  background: var(--arc-vellum-deep);
+  text-align: center;
+  font: 500 13px/1.4 var(--arc-data);
+  color: var(--arc-ink-muted);
+  border-bottom: 3px double var(--arc-rule);
+}
+.arcana .carte-competences .rappel strong { color: var(--arc-ink); }
+.arcana .groupes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--arc-space-4) var(--arc-space-8);
+  padding: var(--arc-space-4);
+}
+.arcana .groupe h3 {
+  padding-bottom: var(--arc-space-1);
+  border-bottom: 2px solid var(--arc-ink-muted);
+}
+.arcana .groupe ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arcana .competence {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--arc-space-2);
+  border-bottom: 1px solid var(--arc-rule);
+}
+.arcana .competence .lancer {
+  flex: 1;
+  justify-content: flex-start;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: 400 15px/1.3 var(--arc-body);
+  letter-spacing: 0;
+}
+.arcana .competence .lancer:hover { color: var(--arc-oxblood); }
+.arcana .competence .reduit {
+  margin-left: var(--arc-space-1);
+  font: 600 12px/1 var(--arc-data);
+  color: var(--arc-oxblood);
+}
+.arcana .pips {
+  display: flex;
+  gap: 5px;
+}
+.arcana .pip {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  flex: none;
+  border: 1.5px solid var(--arc-ink-muted);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.arcana .pip.plein {
+  background: var(--arc-ink);
+  border-color: var(--arc-ink);
+}
+.arcana .pip:disabled { cursor: default; }
+
+/* Listes d'objets */
+.arcana .entete-liste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--arc-space-4) 0 var(--arc-space-1);
+  padding-bottom: var(--arc-space-1);
+  border-bottom: 2px solid var(--arc-ink-muted);
+}
+.arcana .entete-liste:first-child { margin-top: 0; }
+.arcana .entete-liste .ajouter {
+  width: auto;
+  flex: none;
+  padding: 4px 8px;
+}
+.arcana .liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arcana .ligne-objet {
+  display: flex;
+  align-items: center;
+  gap: var(--arc-space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--arc-rule);
+}
+.arcana .ligne-objet img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  background: var(--arc-vellum-deep);
+}
+.arcana .ligne-objet .icone-arcane {
+  width: 32px;
+  text-align: center;
+  font-size: 20px;
+  color: var(--arc-arcane);
+}
+.arcana .nom-objet {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.arcana .nom-objet a,
+.arcana .nom-objet > span:first-child {
+  font: 600 16px/1.2 var(--arc-body);
+  color: var(--arc-ink);
+}
+.arcana .nom-objet a:hover { color: var(--arc-oxblood); }
+.arcana .ligne-objet.arcanes .nom-objet > span:first-child {
+  font-style: italic;
+  color: var(--arc-arcane);
+}
+.arcana .ligne-objet button {
+  width: auto;
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+}
+.arcana .ligne-objet button.icone {
+  width: 28px;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  color: var(--arc-ink-muted);
+}
+.arcana .ligne-objet button.icone.actif { color: var(--arc-gold); }
+.arcana .ligne-objet button.emplacement {
+  min-width: 88px;
+  color: var(--arc-ink-muted);
+}
+.arcana .ligne-objet button.emplacement.actif {
+  color: var(--arc-ink);
+  border-color: var(--arc-gold);
+}
+.arcana .ligne-objet button.reserve {
+  background: var(--arc-oxblood);
+  border-color: var(--arc-oxblood);
+  color: var(--arc-on-oxblood);
+}
+.arcana .ligne-objet button.reserve:hover:not(:disabled) {
+  color: var(--arc-on-oxblood);
+  filter: brightness(1.1);
+}
+.arcana .ligne-objet button.reserve:disabled { opacity: 0.5; }
+.arcana .ligne-objet.arcanes button.reserve {
+  background: var(--arc-arcane);
+  border-color: var(--arc-arcane);
+}
+.arcana .jeton {
+  padding: 2px 6px;
+  border: 1px solid var(--arc-gold);
+  border-radius: var(--arc-radius-sm);
+  font: 600 11px/1.2 var(--arc-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.arcana .liste .vide {
+  padding: var(--arc-space-2) 0;
+  font: italic 14px/1.4 var(--arc-body);
+  color: var(--arc-ink-muted);
+}
+.arcana .note { margin-top: var(--arc-space-4); }
+
+.arcana .repos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--arc-space-2);
+}
+.arcana .repos button {
+  width: auto;
+  flex: none;
+  padding: 6px 12px;
+}
+.arcana .repos .details { width: 100%; }
+
+/* Blocs de texte */
+.arcana .bloc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-2);
+  margin-bottom: var(--arc-space-8);
+}
+.arcana .bloc h3 {
+  padding-bottom: var(--arc-space-1);
+  border-bottom: 2px solid var(--arc-ink-muted);
+}
+.arcana .bloc.origine h3 { color: var(--arc-oxblood); border-color: var(--arc-oxblood); }
+.arcana .bloc.talents h3 { color: var(--arc-arcane); border-color: var(--arc-arcane); }
+.arcana .bloc.cicatrices h3 { color: var(--arc-oxblood); }
+.arcana prose-mirror {
+  min-height: 80px;
+  font: 15px/1.6 var(--arc-body);
+  color: var(--arc-ink);
+}
+/* Le texte suit sa hauteur réelle (le cœur le place en absolu dans un cadre fixe). */
+.arcana prose-mirror {
+  height: auto;
+  flex: none;
+}
+.arcana prose-mirror.inactive { min-height: 1.6em; }
+.arcana prose-mirror.inactive .editor-content {
+  position: static;
+  padding: 0;
+  overflow: visible;
+}
+.arcana prose-mirror.active { min-height: 160px; }
+.arcana prose-mirror strong { font-weight: 600; }
+
+/* ============================================================
+   Cartes : monstre et objets (format carte à jouer)
+   ============================================================ */
+.arcana.monstre .window-content,
+.arcana.item .window-content {
+  padding: var(--arc-space-2);
+}
+.arcana .carte-monstre,
+.arcana .carte-objet {
+  --accent: var(--arc-ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border: 3px solid var(--accent);
+  border-radius: var(--arc-radius-card);
+  overflow: hidden;
+  background: var(--arc-vellum);
+}
+.arcana .carte-objet.type-arme { --accent: var(--arc-gold); }
+.arcana .carte-objet.type-armure { --accent: var(--arc-ink-muted); }
+.arcana .carte-objet.type-objet { --accent: var(--arc-ink-muted); }
+.arcana .carte-objet.enchante .illustration { border-bottom: 4px solid var(--arc-arcane); }
+.arcana .carte-objet.enchante .nom-carte { color: var(--arc-arcane); }
+.arcana .carte-monstre.categorie-boss { --accent: var(--arc-oxblood); }
+
+.arcana .illustration {
+  height: 200px;
+  flex: none;
+  background: var(--arc-vellum-deep);
+}
+.arcana .illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  cursor: pointer;
+}
+
+.arcana .ruban {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  flex: none;
+  padding: 0 var(--arc-space-2);
+  border-top: 2px solid var(--accent);
+}
+.arcana .ruban .filet {
+  flex: 1;
+  height: 4px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+.arcana .ruban .losange {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--arc-gold);
+  transform: rotate(45deg);
+}
+.arcana .ruban .etiquette-ruban {
+  padding: 5px 18px;
+  background: var(--accent);
+  border: 1.5px solid var(--arc-gold);
+  border-radius: var(--arc-radius-sm);
+  font: 600 14px/1 var(--arc-data);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--arc-vellum);
+}
+.arcana .carte-objet.type-arme .etiquette-ruban { color: var(--arc-ink); border-color: var(--arc-ink); }
+
+.arcana .corps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-2);
+  padding: var(--arc-space-2) var(--arc-space-4) var(--arc-space-4);
+  overflow-y: auto;
+}
+.arcana .nom-carte {
+  text-align: center;
+  font-size: 36px;
+}
+.arcana .puces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.arcana .puce {
+  padding: 3px 10px;
+  background: var(--arc-vellum-deep);
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  font: 600 12px/1.3 var(--arc-data);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.arcana .puce.forte {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--arc-vellum);
+}
+.arcana .effets p { margin: 0 0 var(--arc-space-1); }
+.arcana .effets strong { font-weight: 600; }
+
+.arcana .barre-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--arc-space-2);
+  padding: var(--arc-space-2) var(--arc-space-4);
+  background: var(--arc-vellum-deep);
+}
+.arcana .barre-stats .stat {
+  display: flex;
+  align-items: center;
+  gap: var(--arc-space-2);
+}
+.arcana .barre-stats .etiquette {
+  font: 600 12px/1 var(--arc-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+.arcana .barre-stats .valeur { font: 600 20px/1 var(--arc-data); }
+.arcana .barre-stats button.stat {
+  width: auto;
+  flex: none;
+  height: auto;
+  padding: 6px 10px;
+  background: var(--arc-vellum);
+}
+
+.arcana .reglages,
+.arcana .carte-objet .corps {
+  gap: var(--arc-space-2);
+}
+.arcana .reglages {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--arc-space-2);
+  padding-top: var(--arc-space-2);
+  border-top: 3px double var(--arc-rule);
+}
+.arcana .grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--arc-space-2);
+  align-items: end;
+}
+.arcana .grille > label,
+.arcana .pleine-largeur {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-1);
+  font: 600 11px/1 var(--arc-data);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+.arcana .grille > label.case {
+  flex-direction: row;
+  align-items: center;
+}
+.arcana .grille input[type="number"] { width: 100%; }
+.arcana .cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--arc-space-4);
+}
+.arcana fieldset.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--arc-space-2) var(--arc-space-4);
+  margin: 0;
+  padding: var(--arc-space-2);
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+}
+.arcana fieldset.tags legend {
+  padding: 0 var(--arc-space-1);
+  font: 600 11px/1 var(--arc-data);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+.arcana h4.arcane { color: var(--arc-arcane); }
+.arcana .carte-objet h4 { margin-top: var(--arc-space-2); }
+
+/* ============================================================
+   Dialogues
+   ============================================================ */
+.arcana-dialog .arcana-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-2);
+}
+.arcana-dialog .arcana-formulaire .details strong { color: var(--arc-ink); }
+
+/* ============================================================
+   Cartes de chat
+   ============================================================ */
+.arcana.carte-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-2);
+  font-family: var(--arc-body);
+  color: var(--arc-ink);
+}
+.chat-message .arcana.carte-chat { color: inherit; }
+.arcana.carte-chat header h3 {
+  margin: 0;
+  font: 700 22px/1.1 var(--arc-display);
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+.arcana.carte-chat .surtitre { font-size: 11px; }
+.arcana.carte-chat .jet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--arc-space-2);
+  padding: var(--arc-space-2);
+  background: rgba(176, 138, 62, 0.15);
+  border-radius: var(--arc-radius-sm);
+}
+.arcana.carte-chat .des {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 15px/1 var(--arc-data);
+}
+.arcana.carte-chat .d20 {
+  padding: 4px 6px;
+  border: 1px solid currentColor;
+  border-radius: var(--arc-radius-sm);
+}
+.arcana.carte-chat .d20.ecarte {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.arcana.carte-chat .total { font: 700 30px/1 var(--arc-display); }
+.arcana.carte-chat .des6 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.arcana.carte-chat .d6 {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  font: 600 16px/1 var(--arc-data);
+  opacity: 0.55;
+}
+.arcana.carte-chat .d6.succes {
+  opacity: 1;
+  background: #8c2f2b;
+  border-color: #8c2f2b;
+  color: #f4ecdc;
+}
+.arcana.carte-chat .d6.relance { outline: 2px dashed #b08a3e; outline-offset: 2px; }
+.arcana.carte-chat .resultat {
+  margin: 0;
+  font: 600 16px/1.3 var(--arc-data);
+  letter-spacing: 0.04em;
+}
+.arcana.carte-chat .resultat.reussi { color: #2f5d62; }
+.arcana.carte-chat .resultat.rate { color: #8c2f2b; }
+.theme-dark .arcana.carte-chat .resultat.reussi { color: #7fb3b5; }
+.theme-dark .arcana.carte-chat .resultat.rate { color: #d97068; }
+.arcana.carte-chat .critique {
+  padding: var(--arc-space-2);
+  background: #8c2f2b;
+  color: #f4ecdc;
+  border-radius: var(--arc-radius-sm);
+  font: 500 13px/1.4 var(--arc-data);
+}
+.arcana.carte-chat .details { color: inherit; opacity: 0.8; }
+
+/* ============================================================
+   Cartes (partial arcana.carte) : fiche, main et chat
+   ============================================================ */
+.arcana .carte {
+  --accent: var(--arc-ink-muted);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  border: 2px solid var(--accent);
+  border-radius: var(--arc-radius-card);
+  box-shadow: 0 1px 3px rgba(42, 33, 24, 0.25);
+  font: 11px/1.35 var(--arc-body);
+  text-align: left;
+}
+.arcana .carte.type-origine { --accent: var(--arc-oxblood); }
+.arcana .carte.type-talent { --accent: var(--arc-arcane); }
+.arcana .carte.type-arme { --accent: var(--arc-gold); }
+.arcana .carte .illu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32%;
+  flex: none;
+  background: var(--arc-vellum-deep);
+}
+.arcana .carte .illu img {
+  max-width: 60%;
+  max-height: 70%;
+  border: 0;
+  object-fit: contain;
+}
+.arcana .carte .ruban-carte {
+  display: flex;
+  justify-content: center;
+  height: 0;
+  flex: none;
+  border-top: 2px solid var(--accent);
+}
+.arcana .carte .ruban-carte span {
+  position: relative;
+  top: -0.8em;
+  height: 1.6em;
+  padding: 0 0.8em;
+  background: var(--accent);
+  border-radius: var(--arc-radius-sm);
+  font: 600 0.8em/1.6em var(--arc-data);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--arc-vellum);
+}
+.arcana .carte.type-arme .ruban-carte span { color: var(--arc-ink); }
+.arcana .carte .nom {
+  margin: 1.1em 0.5em 0.1em;
+  font: 700 1.45em/1.05 var(--arc-display);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  color: var(--arc-ink);
+}
+.arcana .carte.enchante .nom { color: var(--arc-arcane); }
+.arcana .carte .sous-titre {
+  margin: 0 0.6em;
+  font: 600 0.82em/1.3 var(--arc-data);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--arc-ink-muted);
+}
+.arcana .carte .puces-carte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em;
+  margin: 0.3em 0.5em 0;
+}
+.arcana .carte .puces-carte span {
+  padding: 0.1em 0.5em;
+  background: var(--arc-vellum-deep);
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  font: 600 0.75em/1.4 var(--arc-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.arcana .carte .accroche {
+  margin: 0.4em 0.8em 0;
+  font-style: italic;
+  font-size: 0.9em;
+  text-align: center;
+  color: var(--arc-ink-muted);
+}
+.arcana .carte .effet {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.4em;
+  padding: 0.4em 0.8em 0.6em;
+  overflow: hidden;
+  border-top: 1px solid var(--arc-rule);
+}
+.arcana .carte .effet p { margin: 0 0 0.3em; }
+.arcana .carte .effet .capacite {
+  font-weight: 600;
+  color: var(--accent);
+}
+.arcana .carte.cicatrice { filter: grayscale(0.7); }
+.arcana .carte .marque-cicatrice {
+  position: absolute;
+  top: 1.2em;
+  right: -2.4em;
+  width: 9em;
+  transform: rotate(35deg);
+  background: var(--arc-oxblood);
+  color: var(--arc-on-oxblood);
+  text-align: center;
+  font: 600 0.8em/1.8 var(--arc-data);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Grille de cartes sur la fiche de Personnage */
+.arcana .grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--arc-space-4);
+  margin: var(--arc-space-2) 0 var(--arc-space-8);
+}
+.arcana .grille-cartes .emplacement-carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-1);
+}
+/* Sur la fiche, la carte s'allonge pour montrer tout son texte. */
+.arcana .grille-cartes .carte {
+  aspect-ratio: auto;
+  min-height: 250px;
+  font-size: 12px;
+}
+.arcana .grille-cartes .carte .illu { height: 90px; }
+.arcana .grille-cartes .carte .effet { overflow: visible; }
+.arcana .actions-carte {
+  display: flex;
+  justify-content: center;
+  gap: var(--arc-space-1);
+}
+.arcana .actions-carte button.icone {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  color: var(--arc-ink-muted);
+}
+.arcana .actions-carte button.actif-cicatrice { color: var(--arc-oxblood); }
+.arcana .grille-cartes .depot {
+  grid-column: 1 / -1;
+  padding: var(--arc-space-4);
+  border: 1.5px dashed var(--arc-rule);
+  border-radius: var(--arc-radius-card);
+  text-align: center;
+}
+.arcana .origine-nom {
+  font: 600 16px/1.2 var(--arc-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--arc-oxblood);
+}
+
+/* Couleurs des cartes d'objet (fiche) */
+.arcana .carte-objet.type-talent { --accent: var(--arc-arcane); }
+.arcana .carte-objet.type-origine { --accent: var(--arc-oxblood); }
+
+/* Carte montrée dans le chat */
+.arcana.carte-montree .carte {
+  aspect-ratio: auto;
+  max-width: 260px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+.arcana.carte-montree .carte .illu { height: 80px; }
+.arcana.carte-montree .carte .effet { overflow: visible; }
+
+
+/* ============================================================
+   Barre de jeu (inspirée d'Argon HUD), en bas de l'écran
+   ============================================================ */
+#arcana-main {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+  pointer-events: none;
+}
+#arcana-main .barre-jeu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+#arcana-main .rangee {
+  display: flex;
+  align-items: stretch;
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  border: 1px solid var(--arc-gold);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+#arcana-main h5 {
+  margin: 0;
+  border: 0;
+  font: 600 9px/1 var(--arc-data);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--arc-ink-muted);
+}
+
+/* Portrait */
+#arcana-main .portrait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 6px 6px;
+}
+#arcana-main .portrait > img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: cover;
+  border: 2px solid var(--arc-gold);
+  border-radius: 8px;
+  background: var(--arc-vellum-deep);
+  cursor: pointer;
+}
+#arcana-main .portrait .etat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 96px;
+}
+#arcana-main .portrait .nom { font: 700 17px/1 var(--arc-display); }
+#arcana-main .portrait .cubes { gap: 3px; }
+#arcana-main .portrait .cube { width: 14px; height: 14px; }
+#arcana-main .compteurs { display: flex; gap: 6px; }
+#arcana-main .compteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  background: var(--arc-vellum-deep);
+  font: 600 11px/1 var(--arc-data);
+  color: var(--arc-ink);
+}
+#arcana-main button.compteur { cursor: pointer; }
+#arcana-main .compteur.gris i { color: var(--arc-ink-muted); }
+#arcana-main .compteur.or i { color: var(--arc-gold); }
+#arcana-main .categorie {
+  font: 600 10px/1 var(--arc-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--arc-oxblood);
+}
+#arcana-main .replier {
+  align-self: stretch;
+  width: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--arc-ink-muted);
+}
+#arcana-main .barre-jeu.a-terre .portrait > img { border-color: var(--arc-oxblood); filter: grayscale(0.6); }
+
+/* Groupes, séparés par un filet or */
+#arcana-main .groupe-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-left: 1px solid var(--arc-gold);
+}
+#arcana-main .tuiles { display: flex; gap: 5px; }
+
+/* Tuiles : icône de carte ou bouton d'action */
+#arcana-main .tuile {
+  --accent: var(--arc-ink-muted);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 4px;
+  box-sizing: border-box;
+  background: var(--arc-vellum-deep);
+  color: var(--arc-ink);
+  border: 2px solid var(--accent);
+  border-radius: 7px;
+  font-size: 18px;
+  cursor: pointer;
+}
+#arcana-main .tuile.type-origine { --accent: var(--arc-oxblood); }
+#arcana-main .tuile.type-talent,
+#arcana-main .tuile.arcane { --accent: var(--arc-arcane); }
+#arcana-main .tuile.arcane { color: var(--arc-arcane); }
+#arcana-main .tuile.type-arme { --accent: var(--arc-gold); }
+#arcana-main .tuile.action.actif { background: var(--arc-oxblood); border-color: var(--arc-oxblood); color: var(--arc-on-oxblood); }
+#arcana-main .tuile.action.utilise { opacity: 0.45; }
+#arcana-main .tuile.danger { --accent: var(--arc-oxblood); color: var(--arc-oxblood); }
+#arcana-main .tuile img { width: 100%; height: 100%; object-fit: contain; border: 0; }
+#arcana-main .tuile.cicatrice { filter: grayscale(1); opacity: 0.55; }
+#arcana-main .tuile:hover,
+#arcana-main .tuile:focus-visible { outline: 2px solid var(--arc-gold); outline-offset: 1px; }
+#arcana-main .tuile .badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  min-width: 16px;
+  padding: 0 3px;
+  background: var(--arc-oxblood);
+  color: var(--arc-on-oxblood);
+  border-radius: 8px;
+  text-align: center;
+  font: 600 10px/16px var(--arc-data);
+}
+#arcana-main .tuile.arcane .badge { background: var(--arc-arcane); }
+
+/* Carte complète au survol */
+#arcana-main .tuile .apercu {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 20;
+  width: 220px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#arcana-main .tuile:hover .apercu,
+#arcana-main .tuile:focus-visible .apercu { display: block; }
+#arcana-main .apercu .carte {
+  aspect-ratio: auto;
+  min-height: 0;
+  font-size: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+#arcana-main .apercu .carte .illu { height: 64px; }
+#arcana-main .apercu .carte .effet { overflow: visible; }
+
+/* Panneaux, au-dessus de la barre */
+#arcana-main .panneau {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: min(760px, 94vw);
+  padding: 10px 14px 12px;
+  transform: translateX(-50%);
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  border: 1px solid var(--arc-gold);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+#arcana-main .panneau header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--arc-rule);
+}
+#arcana-main .panneau header h4 {
+  margin: 0;
+  border: 0;
+  font: 700 20px/1 var(--arc-display);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--arc-ink);
+}
+#arcana-main .panneau .fermer {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--arc-ink-muted);
+}
+#arcana-main .panneau .aide {
+  margin: 8px 0 0;
+  font: italic 13px/1.4 var(--arc-body);
+  color: var(--arc-ink-muted);
+}
+#arcana-main .panneau h5 {
+  margin-bottom: 4px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--arc-ink-muted);
+}
+
+/* Panneau Tests */
+#arcana-main .grille-competences {
+  display: grid;
+  grid-template-columns: repeat(4, 170px);
+  gap: 14px;
+}
+#arcana-main .competence-rapide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--arc-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--arc-ink);
+  text-align: left;
+}
+#arcana-main .competence-rapide:hover { background: var(--arc-vellum-deep); color: var(--arc-oxblood); }
+#arcana-main .competence-rapide .nom { flex: 1; font: 400 14px/1 var(--arc-body); }
+#arcana-main .competence-rapide .points { display: flex; gap: 3px; }
+#arcana-main .competence-rapide .point {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--arc-ink-muted);
+  border-radius: 50%;
+}
+#arcana-main .competence-rapide .point.plein { background: var(--arc-ink); border-color: var(--arc-ink); }
+#arcana-main .competence-rapide .bonus {
+  min-width: 26px;
+  text-align: right;
+  font: 600 13px/1 var(--arc-data);
+  color: var(--arc-oxblood);
+}
+
+/* Panneau Équipement */
+#arcana-main .listes-equipement {
+  display: grid;
+  grid-template-columns: repeat(2, 300px);
+  gap: 18px;
+}
+#arcana-main .listes-equipement .ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--arc-rule);
+}
+#arcana-main .listes-equipement img {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  background: var(--arc-vellum-deep);
+}
+#arcana-main .listes-equipement .texte {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font: 12px/1.3 var(--arc-data);
+  color: var(--arc-ink-muted);
+}
+#arcana-main .listes-equipement .texte strong { font: 600 14px/1.2 var(--arc-body); color: var(--arc-ink); }
+#arcana-main .listes-equipement .etat {
+  width: 86px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  background: var(--arc-vellum-deep);
+  color: var(--arc-ink-muted);
+}
+#arcana-main .listes-equipement .etat.actif { border-color: var(--arc-gold); color: var(--arc-ink); background: var(--arc-vellum); }
+
+/* Panneaux Repos et Tomber : de grands choix */
+#arcana-main .choix {
+  display: grid;
+  grid-template-columns: repeat(2, 300px);
+  gap: 8px;
+  margin-top: 8px;
+}
+#arcana-main .choix button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  height: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--arc-rule);
+  border-radius: 6px;
+  background: var(--arc-vellum-deep);
+  color: var(--arc-ink);
+  text-align: left;
+  white-space: normal;
+}
+#arcana-main .choix button:hover:not(:disabled) { border-color: var(--arc-oxblood); }
+#arcana-main .choix button:disabled { opacity: 0.5; }
+#arcana-main .choix strong { font: 600 15px/1.2 var(--arc-body); }
+#arcana-main .choix span { font: 13px/1.35 var(--arc-body); color: var(--arc-ink-muted); }
+#arcana-main .panneau-mort .choix { grid-template-columns: repeat(3, 230px); }
+#arcana-main .panneau-mort .choix strong { color: var(--arc-oxblood); }
+
+/* Annonces dans le chat (repos, mouvements de mort) */
+.arcana.carte-chat.annonce p { margin: 0; }
+.arcana.carte-chat.annonce.grave h3 { color: #8c2f2b; }
+.theme-dark .arcana.carte-chat.annonce.grave h3 { color: #d97068; }
+
+/* Barre de macros masquée (réglage client) */
+body.arcana-sans-macros #hotbar { display: none; }
+
+/* ============================================================
+   Actions rapides autour du token sélectionné (calque #hud)
+   ============================================================ */
+#arcana-actions-rapides {
+  position: absolute;
+  pointer-events: none;
+}
+#arcana-actions-rapides .colonne {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateY(-50%);
+}
+#arcana-actions-rapides .colonne.gauche { right: calc(100% + 8px); }
+#arcana-actions-rapides .colonne.droite { left: calc(100% + 8px); }
+#arcana-actions-rapides .action-rapide {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--taille-bouton, 36px);
+  height: var(--taille-bouton, 36px);
+  padding: 4px;
+  pointer-events: auto;
+  background: var(--arc-vellum);
+  color: var(--arc-ink);
+  border: 2px solid var(--arc-gold);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-size: calc(var(--taille-bouton, 36px) * 0.42);
+  cursor: pointer;
+}
+#arcana-actions-rapides .action-rapide:hover:not(:disabled) { border-color: var(--arc-oxblood); }
+#arcana-actions-rapides .action-rapide:disabled { opacity: 0.45; cursor: default; }
+#arcana-actions-rapides .action-rapide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+}
+#arcana-actions-rapides .action-rapide.rouge { color: var(--arc-oxblood); }
+#arcana-actions-rapides .action-rapide.gris { color: var(--arc-ink-muted); }
+#arcana-actions-rapides .action-rapide.arcane { color: var(--arc-arcane); }
+#arcana-actions-rapides .compte {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  min-width: 18px;
+  padding: 0 3px;
+  background: var(--arc-oxblood);
+  color: var(--arc-on-oxblood);
+  border-radius: 9px;
+  text-align: center;
+  font: 600 11px/18px var(--arc-data);
+}
+#arcana-actions-rapides .gris .compte { background: var(--arc-ink-muted); }
+#arcana-actions-rapides .arcane .compte { background: var(--arc-arcane); }
+
+/* ============================================================
+   Ajouts : dés carrés, inventaire, fenêtre de lancer, interface épurée
+   ============================================================ */
+
+/* Un nombre de dés s'affiche dans un carré, comme un dé. */
+#arcana-main .tuile .badge.de,
+#arcana-actions-rapides .de .compte {
+  min-width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  line-height: 17px;
+  box-shadow: 0 0 0 1px var(--arc-vellum);
+}
+
+/* Inventaire : quantités et bouton « montrer » */
+#arcana-main .panneau h5.suite { margin-top: 12px; }
+#arcana-main .quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 600 13px/1 var(--arc-data);
+}
+#arcana-main .quantite span { min-width: 18px; text-align: center; }
+#arcana-main .quantite button,
+#arcana-main .montrer-objet {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--arc-rule);
+  border-radius: var(--arc-radius-sm);
+  background: var(--arc-vellum-deep);
+  color: var(--arc-ink);
+  font: 600 13px/1 var(--arc-data);
+}
+#arcana-main .montrer-objet { color: var(--arc-ink-muted); }
+
+/* Fenêtre de lancer en un clic */
+.arcana-lancer-dialog .window-content { padding: 12px 14px; }
+.arcana-lancer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.arcana-lancer .resume {
+  margin: 0;
+  text-align: center;
+  font: 500 14px/1.3 var(--arc-data);
+}
+.arcana-lancer .resume strong { font: 700 26px/1.1 var(--arc-display); }
+.arcana-lancer .pas-a-pas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.arcana-lancer .pas-a-pas .libelle {
+  flex: 1;
+  font: 600 12px/1.2 var(--arc-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.arcana-lancer .pas-a-pas button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: 700 18px/1 var(--arc-data);
+}
+.arcana-lancer .pas-a-pas input {
+  width: 40px;
+  height: 32px;
+  flex: none;
+  text-align: center;
+  font: 700 16px/1 var(--arc-data);
+  pointer-events: none;
+}
+.arcana-lancer .interrupteur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1.2 var(--arc-data);
+}
+.arcana-lancer .astuce {
+  margin: 0;
+  text-align: center;
+  font: italic 12px/1.4 var(--arc-body);
+  opacity: 0.75;
+}
+.arcana-lancer-dialog .form-footer button {
+  height: 44px;
+  font-size: 14px;
+}
+.arcana-lancer-dialog .form-footer button[data-action="normal"] { flex: 1.4; }
+
+/* Talents de monstre, en ligne sur sa carte */
+.arcana .talent-monstre { position: relative; padding-right: 56px; }
+.arcana .talent-monstre.cicatrice { opacity: 0.5; text-decoration: line-through; }
+.arcana .talent-monstre .actions-talent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: none;
+  gap: 2px;
+}
+.arcana .talent-monstre:hover .actions-talent { display: inline-flex; }
+.arcana .talent-monstre .actions-talent button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--arc-ink-muted);
+}
+.arcana .ajouter-talent {
+  align-self: flex-start;
+  width: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* Interface épurée pour les joueurs */
+body.arcana-epuree #players,
+body.arcana-epuree #scene-navigation { display: none; }
+body.arcana-epuree #sidebar li:has(> button[data-action="tab"]:is(
+  [data-tab="placeables"], [data-tab="actors"], [data-tab="items"], [data-tab="tables"],
+  [data-tab="cards"], [data-tab="macros"], [data-tab="playlists"], [data-tab="compendium"]
+)) { display: none; }
+/* Fenêtre de lancer : le nombre au centre, − et + autour */
+.arcana-lancer .compteur-central {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.arcana-lancer .compteur-central > button {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  font: 700 26px/1 var(--arc-data);
+}
+.arcana-lancer .compteur-central .valeur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 92px;
+}
+.arcana-lancer .compteur-central input {
+  width: 92px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid var(--arc-gold);
+  border-radius: 10px;
+  background: var(--arc-vellum-deep);
+  text-align: center;
+  font: 700 44px/1 var(--arc-display);
+  pointer-events: none;
+}
+.arcana-lancer .compteur-central .unite {
+  margin-top: 2px;
+  font: 600 11px/1 var(--arc-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.arcana-lancer .formule {
+  margin: 0;
+  text-align: center;
+  font: 500 13px/1.4 var(--arc-data);
+}
+.arcana-lancer .formule strong { color: var(--arc-oxblood); }
+/* Barre de jeu : les cubes gris, sous les blessures, cliquables pour en dépenser un */
+#arcana-main .cubes-gris {
+  display: flex;
+  gap: 3px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#arcana-main .cubes-gris .cube { width: 14px; height: 14px; }
+#arcana-main .cubes-gris .cube.gris { border-color: var(--arc-ink-muted); }
+#arcana-main .cubes-gris .cube.gris.plein { background: var(--arc-ink-muted); }
+#arcana-main .cubes-gris:hover .cube.gris.plein:last-of-type,
+#arcana-main .cubes-gris:focus-visible .cube.gris.plein:last-of-type { outline: 2px solid var(--arc-gold); }
+/* Barre de jeu : nom au-dessus du portrait, compteurs à côté */
+#arcana-main .portrait { align-items: center; gap: 8px; }
+#arcana-main .identite-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+#arcana-main .identite-portrait .nom {
+  max-width: 84px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 15px/1 var(--arc-display);
+}
+#arcana-main .identite-portrait img { width: 52px; height: 52px; }
+#arcana-main .portrait .etat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+}
+#arcana-main .portrait .compteur {
+  justify-content: flex-start;
+  min-width: 64px;
+  height: 20px;
+  font: 600 12px/1 var(--arc-data);
+  font-variant-numeric: tabular-nums;
+}
+#arcana-main .compteur.rouge i { color: var(--arc-oxblood); }
+#arcana-main .compteur.gris i { color: var(--arc-ink-muted); }
+#arcana-main button.compteur:hover:not(:disabled) { border-color: var(--arc-gold); }
+#arcana-main button.compteur:disabled { opacity: 0.55; cursor: default; }
+
+/* Carte compacte au survol d'une tuile : image en haut à gauche, titre et type, puis la règle */
+.arcana .carte.compacte {
+  min-height: 0;
+  padding: 0 0 4px;
+}
+.arcana .carte.compacte header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--accent);
+  background: var(--arc-vellum-deep);
+}
+.arcana .carte.compacte header img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  object-fit: contain;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--arc-vellum);
+}
+.arcana .carte.compacte .titre { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.arcana .carte.compacte .nom {
+  margin: 0;
+  text-align: left;
+  font: 700 18px/1.05 var(--arc-display);
+}
+.arcana .carte.compacte .type-carte {
+  font: 600 10px/1 var(--arc-data);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.arcana .carte.compacte .sous-titre { margin: 6px 10px 0; text-align: left; }
+.arcana .carte.compacte .puces-carte { justify-content: flex-start; margin: 6px 10px 0; }
+.arcana .carte.compacte .effet { margin-top: 0; border-top: 0; padding: 8px 10px 4px; }
+/* Carte compacte partout : jamais de format à jouer (5:7), la hauteur suit le texte */
+.arcana .carte.compacte {
+  aspect-ratio: auto;
+  min-height: 0;
+  font-size: 12px;
+}
+.arcana .carte.compacte .effet { flex: none; overflow: visible; }
+
+/* Fiche : l'Origine et les Talents, trois cartes par rangée */
+.arcana .grille-cartes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.arcana .grille-cartes .carte.compacte { min-height: 0; font-size: 12px; }
+
+/* Chat : une carte montrée à la table */
+.arcana.carte-montree .carte.compacte {
+  max-width: 280px;
+  font-size: 13px;
+}

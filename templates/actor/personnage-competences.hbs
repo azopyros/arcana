@@ -1,0 +1,69 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="competences">
+  <div class="carte-competences">
+    <p class="rappel">{{{localize "ARCANA.RappelCompetences"}}}</p>
+    <div class="groupes">
+      {{#each groupes}}
+      <div class="groupe">
+        <h3>{{localize label}}</h3>
+        <ul>
+          {{#each competences}}
+          <li class="competence">
+            <button type="button" class="lancer" data-action="test" data-competence="{{cle}}"
+                    data-tooltip="{{localize "ARCANA.TestAide"}}">
+              {{localize label}}
+              {{#if reduit}}<span class="reduit" data-tooltip="{{localize "ARCANA.DiscretionLourde"}}">−1</span>{{/if}}
+            </button>
+            <span class="pips">
+              {{#each pips}}
+              <button type="button" class="pip {{#if plein}}plein{{/if}}" data-action="point" data-competence="{{../cle}}"
+                      data-valeur="{{valeur}}" aria-label="{{localize ../label}} : {{valeur}}" aria-pressed="{{plein}}"
+                      {{#unless @root.editable}}disabled{{/unless}}></button>
+              {{/each}}
+            </span>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="bandeau"><span>{{localize "ARCANA.Combat"}}</span></div>
+
+  <ul class="liste armes-en-main">
+    {{#each armesEnMain}}
+    <li class="ligne-objet" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <div class="nom-objet">
+        <a data-action="editerObjet">{{item.name}}</a>
+        <span class="details">{{localize competence}} · {{item.system.portee}}{{#if tags}} · {{tags}}{{/if}}</span>
+      </div>
+      {{#if item.system.affutee}}<span class="jeton" data-tooltip="{{localize "ARCANA.AffuteeAide"}}">{{localize "ARCANA.Affutee"}}</span>{{/if}}
+      <button type="button" class="reserve" data-action="attaque" {{#unless utilisable}}disabled data-tooltip="{{localize "ARCANA.Notification.distanceArmureLourde"}}"{{/unless}}>
+        <i class="fa-solid fa-dice-d6" inert></i> {{reserve}} {{localize "ARCANA.Des"}}
+      </button>
+    </li>
+    {{else}}
+    <li class="vide">{{localize "ARCANA.AucuneArmeEnMain"}}</li>
+    {{/each}}
+    {{#if system.arcaniste}}
+    <li class="ligne-objet arcanes">
+      <span class="icone-arcane" aria-hidden="true">✦</span>
+      <div class="nom-objet">
+        <span>{{localize "ARCANA.ReserveArcanes"}}</span>
+        <span class="details">{{localize "ARCANA.ReserveArcanesAide"}}</span>
+      </div>
+      <button type="button" class="reserve" data-action="attaque">
+        <i class="fa-solid fa-dice-d6" inert></i> {{reserveArcanes}} {{localize "ARCANA.Des"}}
+      </button>
+    </li>
+    {{/if}}
+  </ul>
+
+  <div class="bandeau"><span>{{localize "ARCANA.Repos"}}</span></div>
+  <div class="repos">
+    <button type="button" data-action="soigner" {{#unless editable}}disabled{{/unless}}>{{localize "ARCANA.Soigner"}}</button>
+    <button type="button" data-action="reparer" {{#unless editable}}disabled{{/unless}}>{{localize "ARCANA.ReparerArmure"}}</button>
+    <p class="details">{{localize "ARCANA.ReposAide"}}</p>
+  </div>
+</section>

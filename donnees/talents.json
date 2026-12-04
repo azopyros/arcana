@@ -1,0 +1,168 @@
+[
+  {
+    "_id": "arcanaTalent0001",
+    "name": "Doigts agiles",
+    "type": "talent",
+    "img": "icons/skills/trades/security-lockpicking-chest-blue.webp",
+    "system": {
+      "categorie": "competence",
+      "effet": "<p>Remplissez 1 point en Escamotage ou en Acrobaties. Une fois par session, subtilisez un petit objet au vu de tous sans Test.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0002",
+    "name": "Œil vif",
+    "type": "talent",
+    "img": "icons/magic/perception/eye-ringed-green.webp",
+    "system": {
+      "categorie": "competence",
+      "effet": "<p>Remplissez 1 point en Perception ou en Investigation. Vous remarquez toujours les sorties d'une pièce.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0003",
+    "name": "Érudit",
+    "type": "talent",
+    "img": "icons/skills/trades/academics-study-reading-book.webp",
+    "system": {
+      "categorie": "competence",
+      "effet": "<p>Remplissez 1 point en Histoire, en Arcanes ou en Nature.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0004",
+    "name": "Dos au mur",
+    "type": "talent",
+    "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+    "system": {
+      "categorie": "atout",
+      "effet": "<p>Avantage à tout Test Physique quand vous faites face à plus d'ennemis que d'alliés.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0005",
+    "name": "Rat des rues",
+    "type": "talent",
+    "img": "icons/creatures/mammals/rodent-rat-green.webp",
+    "system": {
+      "categorie": "atout",
+      "effet": "<p>Avantage en Discrétion et en Survie dans les villes.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0006",
+    "name": "Toujours prêt",
+    "type": "talent",
+    "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+    "system": {
+      "categorie": "atout",
+      "effet": "<p>Au premier Round d'un combat, faites 1 action avant que le boss n'agisse.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0007",
+    "name": "Manières de cour",
+    "type": "talent",
+    "img": "icons/equipment/head/crown-gold-blue.webp",
+    "system": {
+      "categorie": "atout",
+      "effet": "<p>Avantage aux Tests Sociaux avec les nobles et les officiels.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0008",
+    "name": "Artisan",
+    "type": "talent",
+    "img": "icons/skills/trades/smithing-anvil-silver-red.webp",
+    "system": {
+      "categorie": "atout",
+      "effet": "<p>Avantage aux Tests de fabrication pendant l'intermède.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0009",
+    "name": "Langue d'argent",
+    "type": "talent",
+    "img": "icons/skills/social/diplomacy-handshake.webp",
+    "system": {
+      "categorie": "capacite",
+      "accroche": "Appris dans les cours, les marchés et les arrière-salles de taverne : l'art du bon mot au bon moment.",
+      "capacite": "Les faire renoncer",
+      "effet": "<p>Quand vous tentez de mettre fin à un combat par la parole, faites un Test de Persuasion avec l'Avantage. Sur un succès, un ennemi de votre choix baisse son arme.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0010",
+    "name": "Embuscade",
+    "type": "talent",
+    "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Quand vous attaquez un ennemi qui ne vous a pas remarqué et obtenez au moins un succès, infligez 1 blessure de plus.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0011",
+    "name": "Robuste",
+    "type": "talent",
+    "img": "icons/magic/life/heart-cross-strong-green.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Ajoutez 1 à votre seuil de blessures. Vous pouvez prendre ce Talent deux fois.</p>",
+      "bonusSeuil": 1
+    }
+  },
+  {
+    "_id": "arcanaTalent0012",
+    "name": "Maîtrise d'armure",
+    "type": "talent",
+    "img": "icons/magic/defensive/armor-shield-barrier-steel.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Ajoutez 1 cube gris à votre armure ou à votre bouclier.</p>",
+      "bonusCubes": 1
+    }
+  },
+  {
+    "_id": "arcanaTalent0013",
+    "name": "Combat à deux armes",
+    "type": "talent",
+    "img": "icons/skills/melee/strike-sword-dagger-runes-gray.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Quand vous attaquez en tenant deux armes Légères, relancez un dé en échec. Cela se cumule avec l'Avantage.</p>",
+      "deuxArmes": true
+    }
+  },
+  {
+    "_id": "arcanaTalent0014",
+    "name": "Porte-bouclier",
+    "type": "talent",
+    "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Quand un allié à côté de vous subit une blessure, vous pouvez la subir à sa place.</p>"
+    }
+  },
+  {
+    "_id": "arcanaTalent0015",
+    "name": "Arcaniste",
+    "type": "talent",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Vous pouvez lancer tous les tours de magie (voir Tours de magie &amp; Sorts).</p>",
+      "arcaniste": true
+    }
+  },
+  {
+    "_id": "arcanaTalent0016",
+    "name": "Enchanteur",
+    "type": "talent",
+    "img": "icons/magic/fire/dagger-rune-enchant-teal.webp",
+    "system": {
+      "categorie": "capacite",
+      "effet": "<p>Pendant l'intermède, vous pouvez infuser des sorts dans des cristaux et enchanter des objets (voir Intermède). Prenez deux cartes de sort que vous savez infuser.</p>"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+<header class="entete">
+  <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+
+  <div class="identite">
+    <p class="surtitre">{{#if system.pnj}}{{localize "ARCANA.PNJ"}}{{else}}{{localize "TYPES.Actor.personnage"}}{{/if}}</p>
+    <input class="nom" name="name" type="text" value="{{actor.name}}" placeholder="{{localize "ARCANA.Nom"}}" aria-label="{{localize "ARCANA.Nom"}}">
+    <div class="ligne">
+      <span class="champ">
+        <span>{{localize "ARCANA.Origine"}}</span>
+        {{#if origine}}<strong class="origine-nom">{{origine.nom}}</strong>{{else}}<em class="details">{{localize "ARCANA.AucuneOrigine"}}</em>{{/if}}
+      </span>
+      <label class="case">
+        <input type="checkbox" name="system.pnj" {{checked source.pnj}}>
+        <span>{{localize "ARCANA.PNJ"}}</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="jauges">
+    <div class="jauge">
+      <span class="etiquette">{{localize "ARCANA.Blessures"}}</span>
+      <div class="cubes">
+        {{#each blessures}}
+        <button type="button" class="cube rouge {{#if plein}}plein{{/if}}" data-action="blessure" data-index="{{index}}"
+                aria-label="{{localize "ARCANA.Blessure"}} {{index}}" aria-pressed="{{plein}}"></button>
+        {{/each}}
+      </div>
+      <label class="seuil" data-tooltip="{{localize "ARCANA.SeuilAide"}}">
+        <span>{{localize "ARCANA.Seuil"}} <strong>{{system.blessures.max}}</strong> · {{localize "ARCANA.BonusLibre"}}</span>
+        <input type="number" name="system.seuilBonus" value="{{source.seuilBonus}}" step="1">
+      </label>
+    </div>
+
+    <div class="jauge">
+      <span class="etiquette">{{localize "ARCANA.CubesGris"}}</span>
+      <div class="cubes">
+        {{#each cubesGris}}<span class="cube gris {{#if plein}}plein{{/if}}"></span>{{else}}<span class="vide">{{localize "ARCANA.AucuneArmure"}}</span>{{/each}}
+      </div>
+      {{#if editable}}
+      <button type="button" class="petit" data-action="cubeGris" data-tooltip="{{localize "ARCANA.CubeGrisAide"}}">
+        {{localize "ARCANA.UtiliserCubeGris"}}
+      </button>
+      {{/if}}
+    </div>
+
+    <label class="jauge ressources">
+      <span class="etiquette">{{localize "ARCANA.Ressources"}}</span>
+      <input type="number" name="system.ressources" value="{{source.ressources}}" min="0" step="1">
+    </label>
+  </div>
+
+  {{#if system.aTerre}}
+  <div class="a-terre" role="status">
+    <strong>{{localize "ARCANA.ATerre"}}</strong> {{localize "ARCANA.ATerreAide"}}
+  </div>
+  {{/if}}
+</header>

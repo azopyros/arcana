@@ -1,0 +1,42 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="capacites">
+  <div class="entete-liste">
+    <h3>{{localize "ARCANA.Main.capacites"}}</h3>
+    {{#if editable}}<button type="button" class="ajouter" data-action="creerObjet" data-type="talent"><i class="fa-solid fa-plus" inert></i> {{localize "ARCANA.AjouterTalent"}}</button>{{/if}}
+  </div>
+  <p class="details">{{localize "ARCANA.CapacitesAide"}}</p>
+
+  {{!-- L'Origine puis les Talents, dans une seule grille de trois cartes par rangée --}}
+  <div class="grille-cartes">
+    {{#if origine}}
+    <div class="emplacement-carte draggable" data-item-id="{{origine.id}}">
+      {{> "arcana.carte" origine}}
+      <div class="actions-carte">
+        <button type="button" class="icone" data-action="montrer" aria-label="{{localize "ARCANA.Main.montrer"}}" data-tooltip="{{localize "ARCANA.Main.montrer"}}"><i class="fa-solid fa-eye" inert></i></button>
+        <button type="button" class="icone" data-action="editerObjet" aria-label="{{localize "ARCANA.Modifier"}}" data-tooltip="{{localize "ARCANA.Modifier"}}"><i class="fa-solid fa-pen" inert></i></button>
+        {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}" data-tooltip="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+      </div>
+    </div>
+    {{else}}
+    <p class="vide depot">{{localize "ARCANA.GlisserOrigine"}}</p>
+    {{/if}}
+
+    {{#each talents}}
+    <div class="emplacement-carte draggable" data-item-id="{{id}}">
+      {{> "arcana.carte" this}}
+      <div class="actions-carte">
+        <button type="button" class="icone" data-action="montrer" aria-label="{{localize "ARCANA.Main.montrer"}}" data-tooltip="{{localize "ARCANA.Main.montrer"}}"><i class="fa-solid fa-eye" inert></i></button>
+        {{#if @root.editable}}
+        <button type="button" class="icone {{#if cicatrice}}actif-cicatrice{{/if}}" data-action="cicatrice" aria-pressed="{{cicatrice}}"
+                aria-label="{{localize "ARCANA.PoserCicatrice"}}" data-tooltip="{{localize "ARCANA.CicatricesAide"}}"><i class="fa-solid fa-heart-crack" inert></i></button>
+        {{/if}}
+        <button type="button" class="icone" data-action="editerObjet" aria-label="{{localize "ARCANA.Modifier"}}" data-tooltip="{{localize "ARCANA.Modifier"}}"><i class="fa-solid fa-pen" inert></i></button>
+        {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}" data-tooltip="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+      </div>
+    </div>
+    {{/each}}
+
+    {{#unless talents.length}}
+    <p class="vide depot">{{localize "ARCANA.GlisserTalents"}}</p>
+    {{/unless}}
+  </div>
+</section>

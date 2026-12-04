@@ -1,0 +1,204 @@
+{{#*inline "groupesCartes"}}
+{{#each groupes}}
+<section class="groupe-main groupe-{{cle}}">
+  <h5>{{localize label}}</h5>
+  <div class="tuiles">
+    {{#each cartes}}
+    <div class="tuile type-{{type}} {{#if cicatrice}}cicatrice{{/if}}" data-item-id="{{id}}" data-action="jouer"
+         role="button" tabindex="0" aria-label="{{nom}}">
+      <img src="{{img}}" alt="">
+      {{#if attaque}}<span class="badge de">{{attaque}}</span>{{/if}}
+      <div class="apercu" aria-hidden="true">{{> "arcana.carte" this}}</div>
+    </div>
+    {{/each}}
+    {{#if arcanes}}
+    <button type="button" class="tuile action arcane" data-action="arcanes"
+            data-tooltip="{{localize "ARCANA.ReserveArcanes"}} · {{localize "ARCANA.ReserveArcanesAide"}}" aria-label="{{localize "ARCANA.ReserveArcanes"}}">
+      <i class="fa-solid fa-wand-sparkles" inert></i><span class="badge de">{{@root.reserveArcanes}}</span>
+    </button>
+    {{/if}}
+  </div>
+</section>
+{{/each}}
+{{/inline}}
+
+<div class="barre-jeu {{#unless ouverte}}repliee{{/unless}} {{#if aTerre}}a-terre{{/if}}">
+  {{#if actor}}
+
+  {{!-- Panneau ouvert, au-dessus de la barre --}}
+  {{#if panneau}}
+  <div class="panneau panneau-{{panneau}}" role="dialog" aria-label="{{localize (concat "ARCANA.Barre." panneau)}}">
+    <header>
+      <h4>{{localize (concat "ARCANA.Barre." panneau)}}</h4>
+      <button type="button" class="fermer" data-action="panneau" data-panneau="{{panneau}}" aria-label="{{localize "ARCANA.Barre.fermer"}}">
+        <i class="fa-solid fa-xmark" inert></i>
+      </button>
+    </header>
+
+    {{#if (eq panneau "competences")}}
+    <div class="grille-competences">
+      {{#each groupesCompetences}}
+      <div class="colonne-competences">
+        <h5>{{localize label}}</h5>
+        {{#each competences}}
+        <button type="button" class="competence-rapide" data-action="test" data-competence="{{cle}}">
+          <span class="nom">{{localize label}}</span>
+          <span class="points">{{#each points}}<span class="point {{#if this}}plein{{/if}}"></span>{{/each}}</span>
+          <span class="bonus">+{{bonus}}</span>
+        </button>
+        {{/each}}
+      </div>
+      {{/each}}
+    </div>
+    <p class="aide">{{localize "ARCANA.Barre.competencesAide"}}</p>
+    {{/if}}
+
+    {{#if (eq panneau "inventaire")}}
+    <div class="listes-equipement">
+      <div>
+        <h5>{{localize "ARCANA.Armes"}}</h5>
+        {{#each armes}}
+        <div class="ligne" data-item-id="{{id}}">
+          <img src="{{img}}" alt="">
+          <span class="texte"><strong>{{nom}}</strong><span>{{details}}</span></span>
+          <button type="button" class="etat {{#if actif}}actif{{/if}}" data-action="emplacement" data-tooltip="{{localize "ARCANA.EmplacementAide"}}">{{etat}}</button>
+        </div>
+        {{else}}<p class="aide">{{localize "ARCANA.Barre.aucuneArme"}}</p>{{/each}}
+
+        <h5 class="suite">{{localize "ARCANA.Armures"}}</h5>
+        {{#each armures}}
+        <div class="ligne" data-item-id="{{id}}">
+          <img src="{{img}}" alt="">
+          <span class="texte"><strong>{{nom}}</strong><span>{{details}}</span></span>
+          <button type="button" class="etat {{#if actif}}actif{{/if}}" data-action="emplacement">{{etat}}</button>
+        </div>
+        {{else}}<p class="aide">{{localize "ARCANA.Barre.aucuneArmure"}}</p>{{/each}}
+      </div>
+      <div>
+        <h5>{{localize "ARCANA.EquipementAventurier"}}</h5>
+        {{#each objets}}
+        <div class="ligne" data-item-id="{{id}}">
+          <img src="{{img}}" alt="">
+          <span class="texte"><strong>{{nom}}</strong>{{#if details}}<span>{{details}}</span>{{/if}}</span>
+          <span class="quantite">
+            <button type="button" data-action="quantite" data-pas="-1" aria-label="{{localize "ARCANA.Barre.moins"}}">−</button>
+            <span>{{quantite}}</span>
+            <button type="button" data-action="quantite" data-pas="1" aria-label="{{localize "ARCANA.Barre.plus"}}">+</button>
+          </span>
+          <button type="button" class="montrer-objet" data-action="montrer" data-tooltip="{{localize "ARCANA.Main.montrer"}}" aria-label="{{localize "ARCANA.Main.montrer"}}">
+            <i class="fa-solid fa-eye" inert></i>
+          </button>
+        </div>
+        {{else}}<p class="aide">{{localize "ARCANA.Barre.aucunObjet"}}</p>{{/each}}
+      </div>
+    </div>
+    <p class="aide">{{localize "ARCANA.Barre.inventaireAide"}}</p>
+    {{/if}}
+
+    {{#if (eq panneau "repos")}}
+    <p class="aide">{{localize "ARCANA.ReposAide"}}</p>
+    <div class="choix">
+      <button type="button" data-action="repos" data-repos="soigner"><strong>{{localize "ARCANA.ActionRepos.soigner"}}</strong><span>{{localize "ARCANA.ActionRepos.soignerEffet"}}</span></button>
+      <button type="button" data-action="repos" data-repos="reparer"><strong>{{localize "ARCANA.ActionRepos.reparer"}}</strong><span>{{localize "ARCANA.ActionRepos.reparerEffet"}}</span></button>
+      <button type="button" data-action="repos" data-repos="preparer"><strong>{{localize "ARCANA.ActionRepos.preparer"}}</strong><span>{{localize "ARCANA.ActionRepos.preparerEffet"}}</span></button>
+      <button type="button" data-action="repos" data-repos="entrainement"><strong>{{localize "ARCANA.ActionRepos.entrainement"}}</strong><span>{{localize "ARCANA.ActionRepos.entrainementEffet"}}</span></button>
+      {{#each armesAffuter}}
+      <button type="button" data-action="repos" data-repos="affuter" data-item-id="{{id}}" {{#if affutee}}disabled{{/if}}>
+        <strong>{{localize "ARCANA.ActionRepos.affuter"}} : {{nom}}</strong>
+        <span>{{#if affutee}}{{localize "ARCANA.Barre.dejaAffutee"}}{{else}}{{localize "ARCANA.Barre.affuterCourt"}}{{/if}}</span>
+      </button>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if (eq panneau "mort")}}
+    <p class="aide">{{localize "ARCANA.Barre.mortAide"}}</p>
+    <div class="choix">
+      <button type="button" data-action="mort" data-mouvement="baroud"><strong>{{localize "ARCANA.Mort.baroud"}}</strong><span>{{localize "ARCANA.Mort.baroudEffet"}}</span></button>
+      <button type="button" data-action="mort" data-mouvement="echapper"><strong>{{localize "ARCANA.Mort.echapper"}}</strong><span>{{localize "ARCANA.Mort.echapperEffet"}}</span></button>
+      <button type="button" data-action="mort" data-mouvement="risquer"><strong>{{localize "ARCANA.Mort.risquer"}}</strong><span>{{localize "ARCANA.Mort.risquerEffet"}}</span></button>
+    </div>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  <div class="rangee">
+    {{!-- Portrait : qui, et dans quel état --}}
+    <section class="portrait">
+      <div class="identite-portrait">
+        <strong class="nom">{{actor.name}}</strong>
+        <img src="{{actor.img}}" alt="" data-action="fiche" data-tooltip="{{localize "ARCANA.Barre.fiche"}}">
+      </div>
+      <div class="etat">
+        <button type="button" class="compteur rouge" data-action="blessurePlus"
+                data-tooltip="{{localize "ARCANA.Blessures"}} {{blessuresTexte}}<br>{{localize "ARCANA.Barre.blessuresAide"}}"
+                aria-label="{{localize "ARCANA.Blessures"}} {{blessuresTexte}}">
+          <i class="fa-solid fa-droplet" inert></i> {{blessuresTexte}}
+        </button>
+        {{#if estPersonnage}}
+        {{#if armure.max}}
+        <button type="button" class="compteur gris" data-action="cubeGris" {{#unless armure.value}}disabled{{/unless}}
+                data-tooltip="{{localize "ARCANA.CubesGris"}} {{armure.value}}/{{armure.max}}<br>{{localize "ARCANA.CubeGrisAide"}}"
+                aria-label="{{localize "ARCANA.UtiliserCubeGris"}} ({{armure.value}}/{{armure.max}})">
+          <i class="fa-solid fa-shield-halved" inert></i> {{armure.value}}/{{armure.max}}
+        </button>
+        {{/if}}
+        <span class="compteur or" data-tooltip="{{localize "ARCANA.Ressources"}}"><i class="fa-solid fa-coins" inert></i> {{ressources}}</span>
+        {{else}}
+        <span class="categorie">{{localize categorie}}</span>
+        {{/if}}
+      </div>
+      <button type="button" class="replier" data-action="basculer" aria-expanded="{{ouverte}}" data-tooltip="{{localize "ARCANA.Main.basculer"}}">
+        <i class="fa-solid {{#if ouverte}}fa-chevron-left{{else}}fa-chevron-right{{/if}}" inert></i>
+      </button>
+    </section>
+
+    {{#if ouverte}}
+    {{#if estPersonnage}}
+    <section class="groupe-main">
+      <h5>{{localize "ARCANA.Barre.tests"}}</h5>
+      <div class="tuiles">
+        <button type="button" class="tuile action {{#if (eq panneau "competences")}}actif{{/if}}" data-action="panneau" data-panneau="competences"
+                data-tooltip="{{localize "ARCANA.Barre.competences"}}" aria-label="{{localize "ARCANA.Barre.competences"}}">
+          <i class="fa-solid fa-dice-d20" inert></i>
+        </button>
+      </div>
+    </section>
+
+    {{> groupesCartes}}
+
+    <section class="groupe-main">
+      <h5>{{localize "ARCANA.Barre.actions"}}</h5>
+      <div class="tuiles">
+        <button type="button" class="tuile action {{#if (eq panneau "inventaire")}}actif{{/if}}" data-action="panneau" data-panneau="inventaire"
+                data-tooltip="{{localize "ARCANA.Barre.inventaire"}}" aria-label="{{localize "ARCANA.Barre.inventaire"}}">
+          <i class="fa-solid fa-sack" inert></i>
+        </button>
+        <button type="button" class="tuile action {{#if (eq panneau "repos")}}actif{{/if}}" data-action="panneau" data-panneau="repos"
+                data-tooltip="{{localize "ARCANA.Barre.repos"}}" aria-label="{{localize "ARCANA.Barre.repos"}}">
+          <i class="fa-solid fa-campground" inert></i>
+        </button>
+        {{#if aTerre}}
+        <button type="button" class="tuile action danger {{#if (eq panneau "mort")}}actif{{/if}}" data-action="panneau" data-panneau="mort"
+                data-tooltip="{{localize "ARCANA.Barre.mort"}}" aria-label="{{localize "ARCANA.Barre.mort"}}">
+          <i class="fa-solid fa-skull" inert></i>
+        </button>
+        {{/if}}
+      </div>
+    </section>
+    {{else}}
+    {{> groupesCartes}}
+    <section class="groupe-main">
+      <h5>{{localize "ARCANA.Attaque"}}</h5>
+      <div class="tuiles">
+        <button type="button" class="tuile action" data-action="attaqueMonstre" data-tooltip="{{localize "ARCANA.AttaqueMonstreAide"}}"
+                aria-label="{{localize "ARCANA.Attaque"}}">
+          <i class="fa-solid fa-dice-d6" inert></i><span class="badge de">{{attaque}}</span>
+        </button>
+      </div>
+    </section>
+    {{/if}}
+    {{/if}}
+  </div>
+  {{/if}}
+</div>

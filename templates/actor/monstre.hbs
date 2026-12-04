@@ -1,0 +1,76 @@
+<div class="carte-monstre categorie-{{system.categorie}}">
+  <div class="illustration">
+    <img src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+  </div>
+
+  <div class="ruban"><span class="filet"></span><span class="losange"></span>
+    <span class="etiquette-ruban">{{localize (lookup config.categoriesMonstre system.categorie)}}</span>
+    <span class="losange"></span><span class="filet"></span>
+  </div>
+
+  <div class="corps">
+    <input class="nom-carte" name="name" type="text" value="{{actor.name}}" aria-label="{{localize "ARCANA.Nom"}}">
+
+    <div class="puces">
+      <span class="puce forte">{{localize (lookup config.categoriesMonstre system.categorie)}}</span>
+      <span class="puce">{{localize (lookup config.typesCreature system.typeCreature)}}</span>
+      {{#each talentsCartes}}{{#unless cicatrice}}<span class="puce">{{nom}}</span>{{/unless}}{{/each}}
+    </div>
+
+    <div class="effets">
+      {{#each talentsCartes}}
+      <p class="talent-monstre {{#if cicatrice}}cicatrice{{/if}}" data-item-id="{{id}}">
+        <strong>{{nom}} :</strong> {{{effetTexte}}}
+        <span class="actions-talent">
+          <button type="button" class="icone" data-action="editerObjet" aria-label="{{localize "ARCANA.Modifier"}}" data-tooltip="{{localize "ARCANA.Modifier"}}"><i class="fa-solid fa-pen" inert></i></button>
+          {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}" data-tooltip="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+        </span>
+      </p>
+      {{/each}}
+      {{#if editable}}
+      <button type="button" class="ajouter-talent" data-action="creerObjet" data-type="talent">
+        <i class="fa-solid fa-plus" inert></i> {{localize "ARCANA.AjouterTalent"}}
+      </button>
+      {{/if}}
+    </div>
+
+    <div class="barre-stats">
+      <button type="button" class="stat attaque" data-action="attaque" data-tooltip="{{localize "ARCANA.AttaqueMonstreAide"}}">
+        <span class="etiquette">{{localize "ARCANA.Attaque"}} :</span>
+        <span class="valeur">{{system.attaque}} {{localize "ARCANA.Des"}}</span>
+      </button>
+      <div class="stat">
+        <span class="etiquette">{{localize "ARCANA.PointsDeVie"}} :</span>
+        <div class="cubes">
+          {{#each blessures}}
+          <button type="button" class="cube rouge {{#if plein}}plein{{/if}}" data-action="blessure" data-index="{{index}}"
+                  aria-label="{{localize "ARCANA.Blessure"}} {{index}}" aria-pressed="{{plein}}"></button>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+    {{#if system.abattu}}<div class="a-terre" role="status"><strong>{{localize "ARCANA.Abattu"}}</strong></div>{{/if}}
+
+    <div class="reglages">
+      <h4>{{localize "ARCANA.Caracteristiques"}}</h4>
+      <div class="grille">
+        <label>{{localize "ARCANA.Categorie.label"}}
+          {{formInput fields.categorie name="system.categorie" value=source.categorie localize=true}}
+        </label>
+        <label>{{localize "ARCANA.TypeCreature.label"}}
+          {{formInput fields.typeCreature name="system.typeCreature" value=source.typeCreature localize=true}}
+        </label>
+        <label>{{localize "ARCANA.PointsDeVie"}}
+          <input type="number" name="system.blessures.max" value="{{source.blessures.max}}" min="1" step="1">
+        </label>
+        <label>{{localize "ARCANA.AttaqueDes"}}
+          <input type="number" name="system.attaque" value="{{source.attaque}}" min="1" step="1">
+        </label>
+      </div>
+      <p class="details">{{localize "ARCANA.ReperesCategorie"}}</p>
+      <p class="details">{{localize "ARCANA.TalentsMonstreAide"}}</p>
+      <h4>{{localize "ARCANA.Description"}}</h4>
+      {{formInput fields.description name="system.description" value=source.description enriched=enrichi.description toggled=true}}
+    </div>
+  </div>
+</div>

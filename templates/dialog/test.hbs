@@ -1,0 +1,12 @@
+<div class="arcana-lancer">
+  <div class="compteur-central">
+    <button type="button" data-pas="-1" aria-label="{{localize "ARCANA.Barre.moins"}}">−</button>
+    <div class="valeur">
+      <input type="number" name="points" value="{{points}}" min="0" max="{{max}}" readonly aria-label="{{localize "ARCANA.Jet.points"}}">
+      <span class="unite">{{localize "ARCANA.Jet.points"}}</span>
+    </div>
+    <button type="button" data-pas="1" aria-label="{{localize "ARCANA.Barre.plus"}}">+</button>
+  </div>
+  <p class="formule">1d20 <strong data-bonus>+{{bonus}}</strong></p>
+  <p class="astuce">{{localize "ARCANA.Jet.astuceTest"}}</p>
+</div>

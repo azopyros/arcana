@@ -1,0 +1,20 @@
+{{!-- Carte compacte, la même partout (fiche, chat, barre de jeu) :
+      image en haut à gauche avec le titre et le type, puis la règle seule. --}}
+<article class="carte compacte type-{{type}} {{#if cicatrice}}cicatrice{{/if}} {{#if enchante}}enchante{{/if}}">
+  <header>
+    <img src="{{img}}" alt="">
+    <div class="titre">
+      <h4 class="nom">{{nom}}</h4>
+      <span class="type-carte">{{ruban}}</span>
+    </div>
+  </header>
+  {{#unless (eq type "talent")}}{{#if sousTitre}}<p class="sous-titre">{{sousTitre}}</p>{{/if}}{{/unless}}
+  {{#if puces.length}}<div class="puces-carte">{{#each puces}}<span>{{this}}</span>{{/each}}</div>{{/if}}
+  {{#if effet}}
+  <div class="effet">
+    {{#if capacite}}<p class="capacite">{{capacite}}</p>{{/if}}
+    {{{effet}}}
+  </div>
+  {{/if}}
+  {{#if cicatrice}}<div class="marque-cicatrice">{{localize "ARCANA.Cicatrice"}}</div>{{/if}}
+</article>

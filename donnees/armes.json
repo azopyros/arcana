@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "arcanaArme000001",
+    "name": "Dague",
+    "type": "arme",
+    "img": "icons/weapons/daggers/dagger-straight-blue.webp",
+    "system": {
+      "competence": "escamotage",
+      "portee": "Mêlée 1 m, jet 9 m (Précision)",
+      "legere": true,
+      "deJet": true,
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaArme000002",
+    "name": "Rapière",
+    "type": "arme",
+    "img": "icons/weapons/swords/sword-guard-flanged.webp",
+    "system": {
+      "competence": "acrobaties",
+      "portee": "Mêlée 1 m",
+      "legere": true,
+      "prix": 2
+    }
+  },
+  {
+    "_id": "arcanaArme000003",
+    "name": "Maillet de guerre",
+    "type": "arme",
+    "img": "icons/weapons/hammers/hammer-war-spiked.webp",
+    "system": {
+      "competence": "athletisme",
+      "portee": "Mêlée 1 m",
+      "lourde": true,
+      "deuxMains": true,
+      "prix": 2
+    }
+  },
+  {
+    "_id": "arcanaArme000004",
+    "name": "Lance",
+    "type": "arme",
+    "img": "icons/weapons/polearms/spear-flared-steel.webp",
+    "system": {
+      "competence": "athletisme",
+      "portee": "Mêlée 2 m",
+      "deuxMains": true,
+      "prix": 1
+    }
+  },
+  {
+    "_id": "arcanaArme000005",
+    "name": "Arc court",
+    "type": "arme",
+    "img": "icons/weapons/bows/shortbow-recurve-leather.webp",
+    "system": {
+      "competence": "precision",
+      "portee": "30 m",
+      "deuxMains": true,
+      "distance": true,
+      "prix": 2
+    }
+  },
+  {
+    "_id": "arcanaArme000006",
+    "name": "Fronde",
+    "type": "arme",
+    "img": "icons/weapons/slings/sling-leather.webp",
+    "system": {
+      "competence": "precision",
+      "portee": "15 m",
+      "distance": true,
+      "prix": 0
+    }
+  }
+]

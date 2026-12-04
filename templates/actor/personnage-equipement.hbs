@@ -1,0 +1,73 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="equipement">
+  <div class="entete-liste">
+    <h3>{{localize "ARCANA.Armes"}}</h3>
+    {{#if editable}}<button type="button" class="ajouter" data-action="creerObjet" data-type="arme"><i class="fa-solid fa-plus" inert></i> {{localize "ARCANA.Ajouter"}}</button>{{/if}}
+  </div>
+  <ul class="liste">
+    {{#each armes}}
+    <li class="ligne-objet draggable" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt="">
+      <div class="nom-objet">
+        <a data-action="editerObjet">{{item.name}}</a>
+        <span class="details">{{localize competence}} · {{item.system.portee}}{{#if tags}} · {{tags}}{{/if}}</span>
+      </div>
+      <button type="button" class="emplacement {{#if emplacement}}actif{{/if}}" data-action="equiper"
+              data-tooltip="{{localize "ARCANA.EmplacementAide"}}" {{#unless @root.editable}}disabled{{/unless}}>
+        {{#if emplacement}}{{localize emplacement}}{{else}}{{localize "ARCANA.Emplacement.aucun"}}{{/if}}
+      </button>
+      <button type="button" class="icone {{#if item.system.affutee}}actif{{/if}}" data-action="affuter"
+              data-tooltip="{{localize "ARCANA.AffuterAide"}}" aria-label="{{localize "ARCANA.Affuter"}}" aria-pressed="{{item.system.affutee}}"
+              {{#unless @root.editable}}disabled{{/unless}}><i class="fa-solid fa-gem" inert></i></button>
+      <button type="button" class="reserve" data-action="attaque" {{#unless utilisable}}disabled{{/unless}}>
+        <i class="fa-solid fa-dice-d6" inert></i> {{reserve}}
+      </button>
+      {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+    </li>
+    {{else}}
+    <li class="vide">{{localize "ARCANA.GlisserIci"}}</li>
+    {{/each}}
+  </ul>
+
+  <div class="entete-liste">
+    <h3>{{localize "ARCANA.Armures"}}</h3>
+    {{#if editable}}<button type="button" class="ajouter" data-action="creerObjet" data-type="armure"><i class="fa-solid fa-plus" inert></i> {{localize "ARCANA.Ajouter"}}</button>{{/if}}
+  </div>
+  <ul class="liste">
+    {{#each armures}}
+    <li class="ligne-objet draggable" data-item-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <div class="nom-objet">
+        <a data-action="editerObjet">{{name}}</a>
+        <span class="details">{{localize (lookup @root.config.categoriesArmure system.categorie)}} · {{system.cubes}} {{localize "ARCANA.CubesGris"}}{{#if system.particularite}} · {{system.particularite}}{{/if}}</span>
+      </div>
+      <button type="button" class="emplacement {{#if system.equipee}}actif{{/if}}" data-action="equiper" {{#unless @root.editable}}disabled{{/unless}}>
+        {{#if system.equipee}}{{localize "ARCANA.Portee"}}{{else}}{{localize "ARCANA.Rangee"}}{{/if}}
+      </button>
+      {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+    </li>
+    {{else}}
+    <li class="vide">{{localize "ARCANA.GlisserIci"}}</li>
+    {{/each}}
+  </ul>
+
+  <div class="entete-liste">
+    <h3>{{localize "ARCANA.EquipementAventurier"}}</h3>
+    {{#if editable}}<button type="button" class="ajouter" data-action="creerObjet" data-type="objet"><i class="fa-solid fa-plus" inert></i> {{localize "ARCANA.Ajouter"}}</button>{{/if}}
+  </div>
+  <ul class="liste">
+    {{#each objets}}
+    <li class="ligne-objet draggable" data-item-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <div class="nom-objet">
+        <a data-action="editerObjet">{{name}}{{#if (gt system.quantite 1)}} ×{{system.quantite}}{{/if}}</a>
+        {{#if system.effet}}<span class="details">{{system.effet}}</span>{{/if}}
+      </div>
+      {{#if @root.editable}}<button type="button" class="icone" data-action="supprimerObjet" aria-label="{{localize "ARCANA.Supprimer"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+    </li>
+    {{else}}
+    <li class="vide">{{localize "ARCANA.GlisserIci"}}</li>
+    {{/each}}
+  </ul>
+
+  <p class="details note">{{localize "ARCANA.PorterAide"}}</p>
+</section>

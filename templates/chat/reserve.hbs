@@ -1,0 +1,37 @@
+<div class="arcana carte-chat reserve">
+  <header>
+    <span class="surtitre">{{localize "ARCANA.Attaque"}}{{#if competence}} · {{competence}}{{/if}}</span>
+    <h3>{{titre}}</h3>
+    <p class="details">
+      {{lances}} {{localize "ARCANA.Des"}}{{#unless (eq lances reserve)}} ({{localize "ARCANA.Reserve"}} {{reserve}}){{/unless}}{{#if mode}} · {{mode}}{{/if}}{{#if deuxArmes}} · {{localize "ARCANA.CombatDeuxArmes"}}{{/if}}{{#if cibles}} · {{localize "ARCANA.Cibles"}} : {{cibles}}{{/if}}
+    </p>
+  </header>
+
+  {{#if vide}}
+  <p class="resultat rate">{{localize "ARCANA.ReserveVide"}}</p>
+  {{else}}
+  <div class="des6">
+    {{#each des}}
+    <span class="d6 {{#if succes}}succes{{/if}} {{#if relance}}relance{{/if}}"
+          {{#if relance}}data-tooltip="{{localize "ARCANA.Relance"}} ({{ancien}} → {{valeur}})"{{/if}}>{{valeur}}</span>
+    {{/each}}
+  </div>
+  <p class="resultat {{#if succes}}reussi{{else}}rate{{/if}}">
+    {{succes}} {{localize "ARCANA.SuccesPluriel"}}
+    {{#if affute}}<span class="details">· {{localize "ARCANA.AffuteDepense"}}</span>{{/if}}
+  </p>
+  {{#if critique}}
+  <div class="critique">
+    <strong>{{localize "ARCANA.Critique"}}</strong> {{localize "ARCANA.CritiqueAide"}}
+  </div>
+  {{/if}}
+  {{#if manoeuvres}}{{#if succes}}
+  <p class="details">{{localize "ARCANA.DepenserSucces"}} {{#each manoeuvres}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.</p>
+  {{/if}}{{/if}}
+  {{#if peutAppliquer}}
+  <button type="button" data-action="arcana-appliquer">
+    <i class="fa-solid fa-droplet" inert></i> {{localize "ARCANA.AppliquerBlessures" n=blessures}}
+  </button>
+  {{/if}}
+  {{/if}}
+</div>
